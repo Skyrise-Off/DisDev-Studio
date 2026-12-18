@@ -15,7 +15,6 @@ const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[
 // Lucide icons (24x24, stroke).
 const svg = (body) => `<svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const ICON = {
-  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
   book: svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
   download: svg('<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'),
   up: svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
@@ -49,7 +48,7 @@ const T = {
     contrib: 'We send fixes back to ESX Legacy: one pull request merged (#1934), twelve open. [See them](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off)',
     support: 'The free projects stay free. [Patreon](' + PATREON + ') is a donation and does not unlock any script. Questions and bug reports go through a ticket on the [Discord](' + DISCORD + ') or an issue on the repository concerned.',
     foot: 'DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game. Each project has its own license, shown on its page.',
-    theme: 'Switch between light and dark theme', top: 'Back to top', menu: 'Sections',
+    top: 'Back to top', menu: 'Sections',
   },
   fr: {
     lang: 'fr', dir: 'fr/', other: ['English', '../'], assets: '../assets/',
@@ -70,7 +69,7 @@ const T = {
     contrib: 'Nous renvoyons nos correctifs à ESX Legacy : une pull request fusionnée (#1934), douze ouvertes. [Les voir](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off)',
     support: "Les projets gratuits restent gratuits. [Patreon](" + PATREON + ") est un don, il ne débloque aucun script. Les questions et bugs passent par un ticket sur le [Discord](" + DISCORD + ') ou une issue sur le dépôt concerné.',
     foot: "DisDev est un studio indépendant. Il n'est ni affilié à Rockstar Games, Take-Two Interactive, Cfx.re ou Tebex, ni approuvé ou parrainé par eux. Nos ressources ne contiennent aucun fichier du jeu. Chaque projet a sa propre licence, indiquée sur sa page.",
-    theme: 'Passer du thème clair au thème sombre', top: 'Haut de page', menu: 'Sections',
+    top: 'Haut de page', menu: 'Sections',
   },
 };
 
@@ -96,19 +95,14 @@ function build(t) {
 <link rel="apple-touch-icon" href="${t.assets}apple-touch-icon.png">
 <link rel="alternate" hreflang="en" href="${URL_SITE}">
 <link rel="alternate" hreflang="fr" href="${URL_SITE}fr/">
-<script>try{if(localStorage.getItem("dd-theme")==="light")document.documentElement.classList.add("theme-light")}catch(e){}</script>
 <style>
 :root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);--bg-rgb:39,38,43;--line-hover:rgba(255,255,255,.08);--line-hover-edge:rgba(255,255,255,.5);color-scheme:dark}
-.theme-light{--bg-rgb:255,255,255;--line-hover:rgba(124,58,237,.08);--line-hover-edge:rgba(91,33,182,.55);--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(124,58,237,.5) var(--bg)}
 html::-webkit-scrollbar{width:10px;height:10px}
 html::-webkit-scrollbar-track{background:var(--bg)}
 html::-webkit-scrollbar-thumb{background:rgba(124,58,237,.45);border-radius:999px;border:2px solid var(--bg)}
 html::-webkit-scrollbar-thumb:hover{background:rgba(124,58,237,.85)}
-.theme-light{scrollbar-color:rgba(109,40,217,.45) var(--bg)}
-.theme-light::-webkit-scrollbar-thumb{background:rgba(109,40,217,.4)}
-.theme-light::-webkit-scrollbar-thumb:hover{background:rgba(109,40,217,.8)}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
 p a:not(.btn){text-decoration:none}
@@ -132,15 +126,6 @@ p a:not(.btn):hover,p a:not(.btn):focus-visible{text-decoration:underline;text-u
 .hero{position:relative;isolation:isolate;padding:176px 0 96px;min-height:41.67vw;background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%)}
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:100% auto;background-position:center top;background-repeat:no-repeat}
 .hero::after{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-1;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 50%,var(--bg) 100%),linear-gradient(rgba(var(--bg-rgb),.3),rgba(var(--bg-rgb),.3))}
-/* light theme: the header stays dark, like the dark theme, and fades into the light page */
-@media (min-width:641px){
-.theme-light .hero::before{height:100%;background-size:cover}
-.theme-light .hero::after{height:100%;background:linear-gradient(180deg,rgba(255,255,255,0) 86%,rgba(255,255,255,.45) 93%,#fff 100%),linear-gradient(rgba(11,8,30,.3),rgba(11,8,30,.3))}
-.theme-light .hero h1,.theme-light .hero p.lead,.theme-light .hero .proof{color:#fff}
-.theme-light .hero p.lead,.theme-light .hero .proof{color:#e6e1e8}
-.theme-light .hero .btn.line{color:#fff;border-color:rgba(255,255,255,.45)}
-.theme-light .hero .btn.line:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.8)}
-}
 .hero h1{text-shadow:0 2px 28px rgba(0,0,0,.6);margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
 .hero p.lead{text-shadow:0 1px 18px rgba(0,0,0,.7);margin:0 0 40px;max-width:36em;color:var(--text);font-size:1.18rem;line-height:1.6}
 .hero .proof{text-shadow:0 1px 14px rgba(0,0,0,.7);margin:40px 0 0;color:var(--text);font-size:.92rem}
@@ -196,7 +181,7 @@ footer p{margin:0 0 12px;max-width:52em}
 .to-top svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
 @media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.links a{display:none}.tools::before{display:none}}
-@media (max-width:640px){.theme-light .hero h1,.theme-light .hero p.lead,.theme-light .hero .proof{text-shadow:none}body{font-size:16px}.wrap{padding:0 20px}.hero{min-height:0;padding:calc(64px + 41.67vw + 12px) 0 56px}.hero::before{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background-size:100% 100%}.hero::after{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background:linear-gradient(180deg,rgba(var(--bg-rgb),.25) 0%,rgba(var(--bg-rgb),0) 35%,var(--bg) 100%)}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.band{margin-top:88px;padding:48px 24px}footer{margin-top:72px}}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{min-height:0;padding:calc(64px + 41.67vw + 12px) 0 56px}.hero::before{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background-size:100% 100%}.hero::after{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background:linear-gradient(180deg,rgba(var(--bg-rgb),.25) 0%,rgba(var(--bg-rgb),0) 35%,var(--bg) 100%)}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.band{margin-top:88px;padding:48px 24px}footer{margin-top:72px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -204,7 +189,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 <header class="bar"><div class="wrap">
 <a class="brand" href="#top"><img src="${t.assets}favicon-32.png" alt="" width="28" height="28">DisDev Studio</a>
 <nav class="links" aria-label="${t.menu}">${nav}</nav>
-<div class="tools"><a class="lang" href="${t.other[1]}" hreflang="${t.lang === 'en' ? 'fr' : 'en'}">${t.other[0]}</a><button type="button" id="theme" aria-label="${t.theme}" title="${t.theme}">${ICON.sun}</button></div>
+<div class="tools"><a class="lang" href="${t.other[1]}" hreflang="${t.lang === 'en' ? 'fr' : 'en'}">${t.other[0]}</a></div>
 </div></header>
 <div class="hero" id="top"><div class="wrap">
 <h1>${esc(t.tag)}</h1><p class="lead">${esc(t.sub)}</p><div class="btns"><a class="btn" href="${DISCORD}">${BRAND.discord}${t.cta[0]}</a><a class="btn line" href="#free">${ICON.download}${t.cta[1]}</a></div><p class="proof">${esc(t.proof)}</p>
@@ -223,9 +208,7 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 </div></footer>
 <button type="button" class="to-top" id="totop" aria-label="${t.top}" title="${t.top}">${ICON.up}</button>
 <script>
-(function(){var b=document.getElementById("theme"),r=document.documentElement;
-b.addEventListener("click",function(){var l=r.classList.toggle("theme-light");try{localStorage.setItem("dd-theme",l?"light":"dark")}catch(e){}});
-var t=document.getElementById("totop");t.addEventListener("click",function(){window.scrollTo({top:0})});
+(function(){var t=document.getElementById("totop");t.addEventListener("click",function(){window.scrollTo({top:0})});
 window.addEventListener("scroll",function(){t.classList.toggle("on",window.scrollY>700)},{passive:true});})();
 </script>
 </body>
