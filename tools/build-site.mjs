@@ -17,6 +17,7 @@ const svg = (body) => `<svg class="ico" viewBox="0 0 24 24" width="24" height="2
 const ICON = {
   sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
   book: svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
+  download: svg('<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>'),
   up: svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
 };
 
@@ -77,7 +78,7 @@ const ids = ['free', 'paid', 'soon'];
 
 function build(t) {
   // Whole card opens the repository (stretched link on the name); the small "Site" chip sits above it.
-  const card = (repo, cover, name, desc, tags, site) => `<article class="card"><img src="${t.assets}cover-${cover}.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="${GH}${repo}">${name}</a></h3><p>${esc(desc)}</p><div class="tags">${tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}${site ? `<a class="tag site" href="${site}">${t.site}</a>` : ''}</div><span class="go">${t.go}</span></div></article>`;
+  const card = (repo, cover, name, desc, tags, site) => `<article class="card"><img src="${t.assets}cover-${cover}.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="${GH}${repo}">${name}</a></h3><p>${esc(desc)}</p><div class="tags">${tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}${site ? `<a class="tag site" href="${site}">${t.site}</a>` : ''}</div><span class="go">${BRAND.github}${t.go}</span></div></article>`;
   const nav = t.nav.map((n, i) => `<a href="#${ids[i]}">${n}</a>`).join('');
   return `<!doctype html>
 <html lang="${t.lang}">
@@ -97,8 +98,8 @@ function build(t) {
 <link rel="alternate" hreflang="fr" href="${URL_SITE}fr/">
 <script>try{if(localStorage.getItem("dd-theme")==="light")document.documentElement.classList.add("theme-light")}catch(e){}</script>
 <style>
-:root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);--bg-rgb:39,38,43;color-scheme:dark}
-.theme-light{--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
+:root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);--bg-rgb:39,38,43;--line-hover:rgba(255,255,255,.08);--line-hover-edge:rgba(255,255,255,.5);color-scheme:dark}
+.theme-light{--line-hover:rgba(124,58,237,.08);--line-hover-edge:rgba(91,33,182,.55);--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(124,58,237,.5) var(--bg)}
 html::-webkit-scrollbar{width:10px;height:10px}
@@ -132,15 +133,17 @@ p a:not(.btn):hover,p a:not(.btn):focus-visible{text-decoration:underline;text-u
 .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:100% auto;background-position:center top;background-repeat:no-repeat}
 .hero::after{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-1;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 50%,var(--bg) 100%),linear-gradient(rgba(var(--bg-rgb),.3),rgba(var(--bg-rgb),.3))}
 .theme-light .hero::before,.theme-light .hero::after{display:none}
+.theme-light .hero h1,.theme-light .hero p.lead,.theme-light .hero .proof{text-shadow:none}
 .hero h1{text-shadow:0 2px 28px rgba(0,0,0,.6);margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
 .hero p.lead{text-shadow:0 1px 18px rgba(0,0,0,.7);margin:0 0 40px;max-width:36em;color:var(--text);font-size:1.18rem;line-height:1.6}
 .hero .proof{text-shadow:0 1px 14px rgba(0,0,0,.7);margin:40px 0 0;color:var(--text);font-size:.92rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent}
-.btn:hover{filter:brightness(1.12)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 24px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent;transition:background-color .15s,border-color .15s,box-shadow .15s}
+.btn .ico{width:18px;height:18px}
+.btn:hover{background:#8b5cf6;box-shadow:0 6px 20px rgba(124,58,237,.35)}
 .hero .btn:not(.line){padding:16px 32px;font-size:1.05rem;box-shadow:0 8px 28px rgba(124,58,237,.35)}
 .btn.line{background:transparent;color:var(--strong);border-color:var(--edge2)}
-.btn.line:hover{background:var(--surface2);filter:none}
+.btn.line:hover{background:var(--line-hover);border-color:var(--line-hover-edge);box-shadow:none}
 /* blocks */
 main section{padding-top:112px;scroll-margin-top:16px}
 h2{margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.25rem);font-weight:650;line-height:1.15;letter-spacing:-.025em;color:var(--strong)}
@@ -166,7 +169,7 @@ h2{margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.25rem);font-weight:650;line-h
 .item h3{margin:0 0 8px;font-size:1.15rem;font-weight:650;color:var(--strong)}
 .item p{margin:0 0 20px;color:var(--muted);font-size:.95rem}
 .cta{margin:40px 0 0}
-.go{margin-top:20px;color:var(--link);font-weight:600;font-size:.93rem}
+.go{display:inline-flex;align-items:center;gap:8px;margin-top:20px;color:var(--link);font-weight:600;font-size:.93rem}
 .go::after{content:" →"}
 .card:hover .go{text-decoration:underline;text-underline-offset:3px}
 .band{margin-top:128px;padding:72px 40px;text-align:center;border:1px solid var(--edge);border-radius:20px;background:radial-gradient(ellipse 60% 90% at 50% 0%,var(--halo),transparent 75%),var(--surface)}
@@ -197,13 +200,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 <div class="tools"><a class="lang" href="${t.other[1]}" hreflang="${t.lang === 'en' ? 'fr' : 'en'}">${t.other[0]}</a><button type="button" id="theme" aria-label="${t.theme}" title="${t.theme}">${ICON.sun}</button></div>
 </div></header>
 <div class="hero" id="top"><div class="wrap">
-<h1>${esc(t.tag)}</h1><p class="lead">${esc(t.sub)}</p><div class="btns"><a class="btn" href="${DISCORD}">${t.cta[0]}</a><a class="btn line" href="#free">${t.cta[1]}</a></div><p class="proof">${esc(t.proof)}</p>
+<h1>${esc(t.tag)}</h1><p class="lead">${esc(t.sub)}</p><div class="btns"><a class="btn" href="${DISCORD}">${BRAND.discord}${t.cta[0]}</a><a class="btn line" href="#free">${ICON.download}${t.cta[1]}</a></div><p class="proof">${esc(t.proof)}</p>
 </div></div>
 <main class="wrap">
 <section id="free"><h2>${t.free[0]}</h2><p class="sub">${esc(t.free[1])}</p><div class="grid three">${card('disdev-vehicles', 'vehicles', 'DisDev Vehicles', t.c.v, ['MIT', 'ESX', 'QBCore', 'Qbox'])}${card('disdev-ipl', 'ipl', 'DisDev IPL', t.c.i, ['MIT', t.standalone], PAGES + 'disdev-ipl/')}${card('disdev-gta5-minigames', 'minigames', 'DisDev GTA5 Minigames', t.c.m, ['MIT', t.standalone])}${card('disdev-ox-target', 'target', 'DisDev ox_target', t.c.t, ['MIT', 'ox_target'])}${card('disdev-gta-docs', 'docs', 'DisDev GTA Docs', t.c.d, ['CC0'], DOCS_SITE)}${card('disdev-item-images', 'item-images', 'DisDev Item Images', t.c.im, ['CC0'], PAGES + 'disdev-item-images/')}</div></section>
-<section id="paid"><h2>${t.paidH[0]}</h2><p class="sub">${md(t.paidH[1])}</p><div class="item"><h3>${t.paidH[2]}</h3><p>${esc(t.paidH[3])}</p><div class="tags">${t.paidH[4].map((x, k) => `<span class="tag ${k ? 'status' : 'paid'}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn" href="${DISCORD}">${t.paidH[5]}</a></p></section>
-<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${esc(t.soonH[1])}</p><div class="item"><h3>${t.soonH[2]}</h3><p>${esc(t.soonH[3])}</p><div class="tags">${t.soonH[4].map((x, k) => `<span class="tag ${k ? 'status' : ''}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn line" href="${DISCORD}">${t.soonCta}</a></p></section>
-<div class="band"><h2>${t.final[0]}</h2><p>${esc(t.final[1])}</p><a class="btn" href="${DISCORD}">${t.final[2]}</a></div>
+<section id="paid"><h2>${t.paidH[0]}</h2><p class="sub">${md(t.paidH[1])}</p><div class="item"><h3>${t.paidH[2]}</h3><p>${esc(t.paidH[3])}</p><div class="tags">${t.paidH[4].map((x, k) => `<span class="tag ${k ? 'status' : 'paid'}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn" href="${DISCORD}">${BRAND.discord}${t.paidH[5]}</a></p></section>
+<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${esc(t.soonH[1])}</p><div class="item"><h3>${t.soonH[2]}</h3><p>${esc(t.soonH[3])}</p><div class="tags">${t.soonH[4].map((x, k) => `<span class="tag ${k ? 'status' : ''}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn line" href="${DISCORD}">${BRAND.discord}${t.soonCta}</a></p></section>
+<div class="band"><h2>${t.final[0]}</h2><p>${esc(t.final[1])}</p><a class="btn" href="${DISCORD}">${BRAND.discord}${t.final[2]}</a></div>
 </main>
 <footer><div class="wrap">
 <nav aria-label="Links"><a href="${DISCORD}" aria-label="Discord">${BRAND.discord}Discord</a><a href="${PATREON}" aria-label="Patreon">${BRAND.patreon}Patreon</a><a href="${GH}DisDev-Studio" aria-label="GitHub">${BRAND.github}GitHub</a><a href="${DOCS_SITE}" aria-label="GTA Docs">${ICON.book}GTA Docs</a></nav>
