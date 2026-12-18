@@ -2,7 +2,7 @@
 
 <img src="assets/banner.jpg" alt="DisDev: FiveM scripts, simple, light, safe" width="100%">
 
-# DisDev
+# DisDev Studio
 
 **Premium FiveM scripts that are simple to use, light on the server and safe by design.**
 

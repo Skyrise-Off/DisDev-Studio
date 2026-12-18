@@ -2,7 +2,7 @@
 
 <img src="assets/banner.jpg" alt="DisDev : scripts FiveM, simples, légers, sûrs" width="100%">
 
-# DisDev
+# DisDev Studio
 
 **Des scripts FiveM premium, simples à utiliser, légers pour le serveur et sûrs par conception.**
 
