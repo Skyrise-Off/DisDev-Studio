@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DisDev Studio</title>
+<meta name="description" content="DisDev builds FiveM scripts that are simple to use, light on the server and safe by design. Free open source projects and what is coming next.">
+<meta property="og:title" content="DisDev Studio">
+<meta property="og:description" content="DisDev builds FiveM scripts that are simple to use, light on the server and safe by design. Free open source projects and what is coming next.">
+<meta property="og:image" content="https://skyrise-off.github.io/DisDev-Studio/assets/banner.jpg">
+<meta property="og:url" content="https://skyrise-off.github.io/DisDev-Studio/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="alternate" hreflang="en" href="https://skyrise-off.github.io/DisDev-Studio/">
+<link rel="alternate" hreflang="fr" href="https://skyrise-off.github.io/DisDev-Studio/fr/">
+<script>try{if(localStorage.getItem("dd-theme")==="light")document.documentElement.classList.add("theme-light")}catch(e){}</script>
+<style>
+:root{--bg:#27262b;--surface:#23252f;--surface2:#292c38;--edge:rgba(255,255,255,.08);--edge2:rgba(255,255,255,.22);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;color-scheme:dark}
+.theme-light{--bg:#fff;--surface:#fff;--surface2:#f6f6fa;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.22);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent:#7c3aed;color-scheme:light}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+a{color:var(--link)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+header.hero{padding:20px 0 8px;text-align:center}
+.hero img.banner{width:100%;height:auto;border-radius:14px;border:1px solid var(--edge)}
+h1{margin:20px 0 6px;font-size:2.2rem;line-height:1.2;color:var(--strong)}
+.tag{margin:0 auto 18px;max-width:640px;color:var(--muted);font-size:1.1rem}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0 0 18px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:.95rem;border:1px solid transparent}
+.btn:hover{filter:brightness(1.12)}
+.btn.alt{background:transparent;color:var(--strong);border-color:var(--edge2)}
+.btn.alt:hover{background:var(--surface2)}
+nav.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--edge)}
+nav.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 18px;padding-top:10px;padding-bottom:10px}
+nav.top a{color:var(--muted);text-decoration:none;font-size:.92rem}
+nav.top a:hover{color:var(--strong)}
+.tools{display:flex;gap:8px;margin-left:8px}
+.tools a,.tools button{font:inherit;font-size:.85rem;color:var(--muted);background:transparent;border:1px solid var(--edge2);border-radius:6px;padding:2px 10px;cursor:pointer;text-decoration:none}
+.tools a:hover,.tools button:hover{color:var(--strong)}
+section{padding:34px 0 6px;scroll-margin-top:50px}
+h2{margin:0 0 6px;font-size:1.5rem;color:var(--strong)}
+.sub{margin:0 0 18px;color:var(--muted)}
+.intro{max-width:760px;margin:28px auto 0;text-align:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.std{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:18px;text-align:center}
+.std .ico{font-size:1.6rem;line-height:1}
+.std h3{margin:8px 0 4px;font-size:1rem;color:var(--strong)}
+.std p{margin:0;font-size:.9rem;color:var(--muted)}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:12px 12px 16px;transition:border-color .15s,background .15s}
+.card:hover{border-color:var(--edge2);background:var(--surface2)}
+.card .cover img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:8px}
+.card h3{margin:12px 4px 4px;font-size:1.05rem}
+.card h3 a{color:var(--strong);text-decoration:none}
+.card h3 a:hover{text-decoration:underline}
+.card p{margin:0 4px 4px;font-size:.9rem;color:var(--muted)}
+.card p.more{margin-top:auto;padding-top:6px;font-size:.8rem}
+.note{margin:16px 0 0;color:var(--muted);font-size:.92rem}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--edge);font-size:.95rem}
+th{color:var(--strong);background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow-x:auto}
+footer{margin-top:48px;border-top:1px solid var(--edge);padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.85rem}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;margin:0 0 12px;font-size:.95rem}
+footer p{margin:6px auto;max-width:700px}
+.to-top{position:fixed;right:16px;bottom:16px;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge2);background:var(--surface);color:var(--strong);cursor:pointer;font-size:1.1rem;display:none}
+.to-top.on{display:block}
+a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+@media (max-width:600px){h1{font-size:1.8rem}.tools{margin-left:0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<img class="banner" src="assets/banner.jpg" alt="DisDev" width="1280" height="427">
+<h1>DisDev Studio</h1>
+<p class="tag">FiveM scripts that are simple to use, light on the server and safe by design.</p>
+<div class="btns"><a class="btn" href="https://discord.gg/DrSNm7w7tP">Discord</a><a class="btn" href="https://www.patreon.com/disdevoff">Patreon</a><a class="btn alt" href="https://github.com/Skyrise-Off/DisDev-Studio">GitHub</a></div>
+</div></header>
+<nav class="top" aria-label="Sections"><div class="wrap"><a href="#standards">Our standards</a><a href="#resources">Documentation and resources</a><a href="#free">Free and open source</a><a href="#paid">Paid scripts</a><a href="#soon">Coming soon</a><a href="#support">Support</a><span class="tools"><a href="fr/" hreflang="fr">Français</a><button type="button" id="theme" aria-label="Switch between light and dark theme" title="Switch between light and dark theme">&#9680;</button></span></div></nav>
+<main class="wrap">
+<p class="intro">DisDev is an independent studio that builds FiveM scripts the way a larger studio would: one design language, one set of rules, one ecosystem. Each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need to build them as free and open source projects.</p>
+<section id="standards"><h2>Our standards</h2><div class="grid"><div class="std"><div class="ico" aria-hidden="true">🧩</div><h3>Simple</h3><p>One obvious action per screen, advanced options folded away.</p></div><div class="std"><div class="ico" aria-hidden="true">⚡</div><h3>Optimized</h3><p>Built to idle at 0.00 ms on the client and stay low in use.</p></div><div class="std"><div class="ico" aria-hidden="true">🔒</div><h3>Secure</h3><p>The server never trusts the client.</p></div><div class="std"><div class="ico" aria-hidden="true">📦</div><h3>Ready to use</h3><p>Add the resource and it works. Settings live in an in-game panel.</p></div></div></section>
+<section id="resources"><h2>Documentation and resources</h2><p class="sub">Data and files to build your own scripts, free to use.</p><div class="grid two"><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-gta-docs"><img src="assets/cover-docs.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></h3><p>GTA V game data and FiveM essentials for developers, in 14 languages. CC0.</p><p class="more"><a href="https://skyrise-off.github.io/disdev-gta-docs/">Website</a></p></article><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-item-images"><img src="assets/cover-item-images.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></h3><p>Free item icons for ox_inventory and qb-inventory, 256 px, transparent. CC0.</p><p class="more"><a href="https://skyrise-off.github.io/disdev-item-images/">Website</a></p></article></div><p class="note">Also open: <a href="https://github.com/Skyrise-Off/disdev-versions">disdev-versions</a>, the list of latest script versions that our scripts read to tell you about updates (read-only, no data is sent).</p></section>
+<section id="free"><h2>Free and open source</h2><p class="sub">Ready-to-use scripts for your server, MIT licensed.</p><div class="grid two"><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-vehicles"><img src="assets/cover-vehicles.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-vehicles">DisDev Vehicles</a></h3><p>Keys, locks, doors, seats, trunks, theft and fuel. ESX, QBCore, Qbox.</p></article><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-ipl"><img src="assets/cover-ipl.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-ipl">DisDev IPL</a></h3><p>Every GTA V and GTA Online interior and map state in one resource. Standalone.</p><p class="more"><a href="https://skyrise-off.github.io/disdev-ipl/">Website</a></p></article><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-gta5-minigames"><img src="assets/cover-minigames.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></h3><p>Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.</p></article><article class="card"><a class="cover" href="https://github.com/Skyrise-Off/disdev-ox-target"><img src="assets/cover-target.webp" alt="" width="1536" height="1024" loading="lazy"></a><h3><a href="https://github.com/Skyrise-Off/disdev-ox-target">DisDev ox_target</a></h3><p>Proximity prompts for ox_target: walk up, press E, no more ALT.</p></article></div></section>
+<section id="paid"><h2>Paid scripts</h2><p>Our paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow, for ESX Legacy first, then QBCore and Qbox.</p><p><strong>The store is not open yet and nothing is for sale today.</strong> When it opens, the link will be here and on our <a href="https://discord.gg/DrSNm7w7tP">Discord</a>.</p></section>
+<section id="soon"><h2>Coming soon</h2><div class="tablewrap"><table><thead><tr><th>Script</th><th>Type</th><th>Status</th></tr></thead><tbody><tr><td><strong>DisDev Mechanic Works</strong>: mechanic and vehicle customization suite</td><td>Paid</td><td>Coming soon</td></tr><tr><td><strong>DisDev HUD</strong>: a clean in-game HUD</td><td>Free</td><td>Coming soon</td></tr></tbody></table></div><p class="note"><strong>In development</strong>, without dates: DisDev Core (free), Jewelry Heist, Gangs, Convoy Heist, then a tablet with mail, a police tablet, banking and business tools. The live list is the roadmap channel on our <a href="https://discord.gg/DrSNm7w7tP">Discord</a>.</p></section>
+<section id="support"><h2>Support</h2><p>The free projects stay free. You can support us on <a href="https://www.patreon.com/disdevoff">Patreon</a>: it is a donation and does not unlock any script. Questions and bug reports go through a ticket on the <a href="https://discord.gg/DrSNm7w7tP">Discord</a> or an issue on the repository concerned.</p></section>
+</main>
+<footer><div class="wrap">
+<p class="foot-links"><a href="https://discord.gg/DrSNm7w7tP">Discord</a><a href="https://github.com/Skyrise-Off/DisDev-Studio">GitHub</a><a href="https://www.patreon.com/disdevoff">Patreon</a><a href="https://skyrise-off.github.io/disdev-gta-docs/">GTA Docs</a></p>
+<p>Each project has its own license, shown on its page.</p>
+<p>DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game.</p>
+</div></footer>
+<button type="button" class="to-top" id="top" aria-label="Back to top" title="Back to top">&uarr;</button>
+<script>
+(function(){var b=document.getElementById("theme"),r=document.documentElement;
+b.addEventListener("click",function(){var l=r.classList.toggle("theme-light");try{localStorage.setItem("dd-theme",l?"light":"dark")}catch(e){}});
+var t=document.getElementById("top");t.addEventListener("click",function(){window.scrollTo({top:0})});
+window.addEventListener("scroll",function(){t.classList.toggle("on",window.scrollY>600)},{passive:true});})();
+</script>
+</body>
+</html>
