@@ -1,5 +1,5 @@
 // Builds docs/index.html (English) and docs/fr/index.html (French): the GitHub Pages site of DisDev Studio.
-// Five blocks only: header, projects, coming next, how we work, footer. No decorative image, one accent color.
+// Short page, one action per block: header, free, paid, coming soon, final call, footer.
 // Design rules and the study behind them: docs/recherche/sites-studios-fivem-2026-12-18.md (studio repository).
 // Icons are Lucide (ISC license), inlined. Usage: node tools/build-site.mjs
 import fs from 'fs';
@@ -37,16 +37,15 @@ const T = {
     sub: 'Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.',
     proof: '6 free open source projects · documentation in 14 languages · contributions to ESX Legacy',
     cta: ['Join the Discord', 'Try the free scripts'],
-    nav: ['Free', 'Paid', 'Coming soon', 'How we work'],
+    nav: ['Free', 'Paid', 'Coming soon'],
     free: ['Free and open source', 'Six projects you can install today.'],
     site: 'Site', standalone: 'Standalone',
     c: { v: 'Keys, locks, doors, seats, trunks, theft and fuel.', i: 'Every GTA V and GTA Online interior and map state in one resource.', m: "Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.", t: 'Proximity prompts for ox_target: walk up, press E, no more ALT.', d: 'GTA V game data and FiveM essentials for developers, in 14 languages.', im: 'Free item icons for ox_inventory and qb-inventory, 256 px, transparent.' },
     paidH: ['Paid scripts', 'The store is not open yet and nothing is for sale today. Paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow. The link will be here and on our [Discord](' + DISCORD + ') when it opens.', 'DisDev Mechanic Works', 'Mechanic and vehicle customization suite.', ['Paid', 'Coming soon on Tebex', 'ESX Legacy first'], 'Get notified on Discord'],
     soonH: ['Coming soon', 'Free projects that are on their way.', 'DisDev HUD', 'A clean in-game HUD.', ['Free', 'Coming soon']],
-    howH: 'How we work',
-    how: [['Reviewed before release', 'Every script goes through a security review and a performance review before it ships. The server never trusts the client.', 'Proof: review gates in our release process'], ['Light on your server', 'We target 0.00 ms on the client at idle and review every loop and thread.', 'Proof: resmon target in every script spec'], ['Ready to use', 'Settings live in an in-game panel with a start-up assistant. Free scripts are open source under MIT or CC0, with documentation in 14 languages and support through tickets on Discord.', 'Proof: public repositories above']],
-    contrib: 'We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946).',
-    contribCta: 'See our pull requests',
+    go: 'View on GitHub', soonCta: 'Follow on Discord',
+    final: ['Join the DisDev Discord', 'Get help through a ticket, follow every release and be the first to know when the store opens.', 'Join the Discord'],
+    contrib: 'We send fixes back to ESX Legacy: one pull request merged (#1934), twelve open. [See them](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off)',
     support: 'The free projects stay free. [Patreon](' + PATREON + ') is a donation and does not unlock any script. Questions and bug reports go through a ticket on the [Discord](' + DISCORD + ') or an issue on the repository concerned.',
     foot: 'DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game. Each project has its own license, shown on its page.',
     theme: 'Switch between light and dark theme', top: 'Back to top', menu: 'Sections',
@@ -59,27 +58,26 @@ const T = {
     sub: "Légers pour votre serveur, audités pour la sécurité et finis au niveau premium. Nos scripts gratuits sont open source dès aujourd'hui. Nos scripts payants arrivent sur Tebex.",
     proof: '6 projets gratuits et open source · documentation en 14 langues · contributions à ESX Legacy',
     cta: ['Rejoindre le Discord', 'Essayer les scripts gratuits'],
-    nav: ['Gratuit', 'Payant', 'Bientôt', 'Notre méthode'],
+    nav: ['Gratuit', 'Payant', 'Bientôt'],
     free: ['Gratuits et open source', "Six projets à installer dès aujourd'hui."],
     site: 'Site', standalone: 'Autonome',
     c: { v: 'Clés, verrouillage, portières, sièges, coffres, vol et carburant.', i: 'Tous les intérieurs et états de la carte de GTA V et GTA Online dans une ressource.', m: 'Piratage, perçage, coffre-fort, empreinte, digicode et tension, avec les écrans du jeu.', t: "Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'ALT.", d: 'Données de GTA V et bases de FiveM pour les développeurs, en 14 langues.', im: "Icônes d'objets gratuites pour ox_inventory et qb-inventory, 256 px, fond transparent." },
     paidH: ['Scripts payants', "La boutique n'est pas encore ouverte et rien n'est en vente aujourd'hui. Les scripts payants seront vendus sur Tebex, protégés par le Cfx Asset Escrow officiel. À l'ouverture, le lien sera ici et sur notre [Discord](" + DISCORD + ').', 'DisDev Mechanic Works', 'Suite de mécanique et de personnalisation de véhicules.', ['Payant', 'Bientôt sur Tebex', "ESX Legacy d'abord"], 'Être prévenu sur Discord'],
     soonH: ['Bientôt', 'Des projets gratuits en route.', 'DisDev HUD', 'Un HUD en jeu propre.', ['Gratuit', 'Bientôt']],
-    howH: 'Notre méthode',
-    how: [['Audité avant la sortie', 'Chaque script passe une revue de sécurité et une revue de performance avant de sortir. Le serveur ne fait jamais confiance au client.', 'Preuve : étapes de revue de notre processus de sortie'], ['Léger pour votre serveur', 'Nous visons 0,00 ms côté client au repos et relisons chaque boucle et chaque thread.', 'Preuve : objectif resmon dans chaque spécification'], ["Prêt à l'emploi", "Les réglages sont dans un panneau en jeu, avec un assistant de démarrage. Les scripts gratuits sont open source sous licence MIT ou CC0, documentés en 14 langues, avec un support par tickets sur Discord.", 'Preuve : les dépôts publics ci-dessus']],
-    contrib: 'Nous renvoyons nos correctifs à ESX Legacy. Une de nos pull requests est fusionnée : un correctif des coordonnées de téléportation qui faisait planter le client (#1934). Douze autres sont ouvertes et attendent une relecture (#1935 à #1946).',
-    contribCta: 'Voir nos pull requests',
+    go: 'Voir sur GitHub', soonCta: 'Suivre sur Discord',
+    final: ['Rejoignez le Discord DisDev', "Obtenez de l'aide par ticket, suivez chaque sortie et soyez le premier prévenu à l'ouverture de la boutique.", 'Rejoindre le Discord'],
+    contrib: 'Nous renvoyons nos correctifs à ESX Legacy : une pull request fusionnée (#1934), douze ouvertes. [Les voir](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off)',
     support: "Les projets gratuits restent gratuits. [Patreon](" + PATREON + ") est un don, il ne débloque aucun script. Les questions et bugs passent par un ticket sur le [Discord](" + DISCORD + ') ou une issue sur le dépôt concerné.',
     foot: "DisDev est un studio indépendant. Il n'est ni affilié à Rockstar Games, Take-Two Interactive, Cfx.re ou Tebex, ni approuvé ou parrainé par eux. Nos ressources ne contiennent aucun fichier du jeu. Chaque projet a sa propre licence, indiquée sur sa page.",
     theme: 'Passer du thème clair au thème sombre', top: 'Haut de page', menu: 'Sections',
   },
 };
 
-const ids = ['free', 'paid', 'soon', 'how'];
+const ids = ['free', 'paid', 'soon'];
 
 function build(t) {
   // Whole card opens the repository (stretched link on the name); the small "Site" chip sits above it.
-  const card = (repo, cover, name, desc, tags, site) => `<article class="card"><img src="${t.assets}cover-${cover}.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="${GH}${repo}">${name}</a></h3><p>${esc(desc)}</p><div class="tags">${tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}${site ? `<a class="tag site" href="${site}">${t.site}</a>` : ''}</div></div></article>`;
+  const card = (repo, cover, name, desc, tags, site) => `<article class="card"><img src="${t.assets}cover-${cover}.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="${GH}${repo}">${name}</a></h3><p>${esc(desc)}</p><div class="tags">${tags.map((x) => `<span class="tag">${esc(x)}</span>`).join('')}${site ? `<a class="tag site" href="${site}">${t.site}</a>` : ''}</div><span class="go">${t.go}</span></div></article>`;
   const nav = t.nav.map((n, i) => `<a href="#${ids[i]}">${n}</a>`).join('');
   return `<!doctype html>
 <html lang="${t.lang}">
@@ -102,9 +100,18 @@ function build(t) {
 :root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);--bg-rgb:39,38,43;color-scheme:dark}
 .theme-light{--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(124,58,237,.5) var(--bg)}
+html::-webkit-scrollbar{width:10px;height:10px}
+html::-webkit-scrollbar-track{background:var(--bg)}
+html::-webkit-scrollbar-thumb{background:rgba(124,58,237,.45);border-radius:999px;border:2px solid var(--bg)}
+html::-webkit-scrollbar-thumb:hover{background:rgba(124,58,237,.85)}
+.theme-light{scrollbar-color:rgba(109,40,217,.45) var(--bg)}
+.theme-light::-webkit-scrollbar-thumb{background:rgba(109,40,217,.4)}
+.theme-light::-webkit-scrollbar-thumb:hover{background:rgba(109,40,217,.8)}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
+p a:not(.btn){text-decoration:none}
+p a:not(.btn):hover,p a:not(.btn):focus-visible{text-decoration:underline;text-underline-offset:3px}
 .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 .ico{display:block;flex:none}
 /* top bar */
@@ -121,17 +128,17 @@ a{color:var(--link)}
 .tools button:hover{background:var(--surface2);color:var(--strong)}
 .tools svg{width:18px;height:18px}
 /* header */
-.hero{position:relative;isolation:isolate;padding:176px 0 88px;background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%)}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:cover;background-position:75% top;background-repeat:no-repeat}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--bg-rgb),.96) 0%,rgba(var(--bg-rgb),.92) 38%,rgba(var(--bg-rgb),.6) 58%,rgba(var(--bg-rgb),0) 82%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 45%,var(--bg) 100%)}
-.theme-light .hero::before{display:none}
-.theme-light .hero::after{display:none}
-.hero h1{margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
-.hero p.lead{margin:0 0 40px;max-width:36em;color:var(--muted);font-size:1.18rem;line-height:1.6}
-.hero .proof{margin:40px 0 0;color:var(--muted);font-size:.92rem}
+.hero{position:relative;isolation:isolate;padding:176px 0 96px;min-height:41.67vw;background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%)}
+.hero::before{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:100% auto;background-position:center top;background-repeat:no-repeat}
+.hero::after{content:"";position:absolute;inset:0 0 auto 0;height:41.67vw;z-index:-1;background:linear-gradient(180deg,rgba(var(--bg-rgb),0) 50%,var(--bg) 100%),linear-gradient(rgba(var(--bg-rgb),.3),rgba(var(--bg-rgb),.3))}
+.theme-light .hero::before,.theme-light .hero::after{display:none}
+.hero h1{text-shadow:0 2px 28px rgba(0,0,0,.6);margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
+.hero p.lead{text-shadow:0 1px 18px rgba(0,0,0,.7);margin:0 0 40px;max-width:36em;color:var(--text);font-size:1.18rem;line-height:1.6}
+.hero .proof{text-shadow:0 1px 14px rgba(0,0,0,.7);margin:40px 0 0;color:var(--text);font-size:.92rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent}
 .btn:hover{filter:brightness(1.12)}
+.hero .btn:not(.line){padding:16px 32px;font-size:1.05rem;box-shadow:0 8px 28px rgba(124,58,237,.35)}
 .btn.line{background:transparent;color:var(--strong);border-color:var(--edge2)}
 .btn.line:hover{background:var(--surface2);filter:none}
 /* blocks */
@@ -159,13 +166,13 @@ h2{margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.25rem);font-weight:650;line-h
 .item h3{margin:0 0 8px;font-size:1.15rem;font-weight:650;color:var(--strong)}
 .item p{margin:0 0 20px;color:var(--muted);font-size:.95rem}
 .cta{margin:40px 0 0}
-/* how we work */
-.how{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
-.how h3{margin:0 0 12px;font-size:1.1rem;font-weight:650;color:var(--strong)}
-.how p{margin:0;color:var(--muted);font-size:.97rem}
-.how p.proofline{margin-top:16px;color:var(--link);font-size:.85rem}
-.contrib{margin:64px 0 0;padding-top:32px;border-top:1px solid var(--edge);max-width:46em}
-.contrib p{margin:0 0 16px;color:var(--muted)}
+.go{margin-top:20px;color:var(--link);font-weight:600;font-size:.93rem}
+.go::after{content:" →"}
+.card:hover .go{text-decoration:underline;text-underline-offset:3px}
+.band{margin-top:128px;padding:72px 40px;text-align:center;border:1px solid var(--edge);border-radius:20px;background:radial-gradient(ellipse 60% 90% at 50% 0%,var(--halo),transparent 75%),var(--surface)}
+.band h2{margin:0 0 16px}
+.band p{max-width:34em;margin:0 auto 32px;color:var(--muted)}
+.band .btn{padding:16px 32px;font-size:1.05rem}
 /* footer */
 footer{margin-top:128px;border-top:1px solid var(--edge);padding:48px 0 56px;color:var(--muted);font-size:.9rem}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 24px}
@@ -178,8 +185,8 @@ footer p{margin:0 0 12px;max-width:52em}
 .to-top.on{display:flex}
 .to-top svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr;gap:40px}.links a{display:none}.tools::before{display:none}.hero::after{background:linear-gradient(90deg,rgba(var(--bg-rgb),.96) 0%,rgba(var(--bg-rgb),.9) 55%,rgba(var(--bg-rgb),.4) 85%,rgba(var(--bg-rgb),.2) 100%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 45%,var(--bg) 100%)}}
-@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{padding:120px 0 72px}.hero::before{background-position:78% top;opacity:.7}.hero::after{background:linear-gradient(90deg,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),.55) 100%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 40%,var(--bg) 100%)}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}footer{margin-top:88px}}
+@media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.links a{display:none}.tools::before{display:none}}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{min-height:0;padding:calc(64px + 41.67vw + 12px) 0 56px}.hero::before{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background-size:100% 100%}.hero::after{inset:64px 0 auto 0;height:auto;aspect-ratio:12/5;background:linear-gradient(180deg,rgba(var(--bg-rgb),.25) 0%,rgba(var(--bg-rgb),0) 35%,var(--bg) 100%)}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}.band{margin-top:88px;padding:48px 24px}footer{margin-top:72px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -195,12 +202,12 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 <main class="wrap">
 <section id="free"><h2>${t.free[0]}</h2><p class="sub">${esc(t.free[1])}</p><div class="grid three">${card('disdev-vehicles', 'vehicles', 'DisDev Vehicles', t.c.v, ['MIT', 'ESX', 'QBCore', 'Qbox'])}${card('disdev-ipl', 'ipl', 'DisDev IPL', t.c.i, ['MIT', t.standalone], PAGES + 'disdev-ipl/')}${card('disdev-gta5-minigames', 'minigames', 'DisDev GTA5 Minigames', t.c.m, ['MIT', t.standalone])}${card('disdev-ox-target', 'target', 'DisDev ox_target', t.c.t, ['MIT', 'ox_target'])}${card('disdev-gta-docs', 'docs', 'DisDev GTA Docs', t.c.d, ['CC0'], DOCS_SITE)}${card('disdev-item-images', 'item-images', 'DisDev Item Images', t.c.im, ['CC0'], PAGES + 'disdev-item-images/')}</div></section>
 <section id="paid"><h2>${t.paidH[0]}</h2><p class="sub">${md(t.paidH[1])}</p><div class="item"><h3>${t.paidH[2]}</h3><p>${esc(t.paidH[3])}</p><div class="tags">${t.paidH[4].map((x, k) => `<span class="tag ${k ? 'status' : 'paid'}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn" href="${DISCORD}">${t.paidH[5]}</a></p></section>
-<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${esc(t.soonH[1])}</p><div class="item"><h3>${t.soonH[2]}</h3><p>${esc(t.soonH[3])}</p><div class="tags">${t.soonH[4].map((x, k) => `<span class="tag ${k ? 'status' : ''}">${x}</span>`).join('')}</div></div></section>
-<section id="how"><h2>${t.howH}</h2><div class="how">${t.how.map((s) => `<div><h3>${s[0]}</h3><p>${esc(s[1])}</p><p class="proofline">${esc(s[2])}</p></div>`).join('')}</div>
-<div class="contrib"><p>${esc(t.contrib)}</p><a class="btn line" href="https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off">${t.contribCta}</a></div></section>
+<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${esc(t.soonH[1])}</p><div class="item"><h3>${t.soonH[2]}</h3><p>${esc(t.soonH[3])}</p><div class="tags">${t.soonH[4].map((x, k) => `<span class="tag ${k ? 'status' : ''}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn line" href="${DISCORD}">${t.soonCta}</a></p></section>
+<div class="band"><h2>${t.final[0]}</h2><p>${esc(t.final[1])}</p><a class="btn" href="${DISCORD}">${t.final[2]}</a></div>
 </main>
 <footer><div class="wrap">
 <nav aria-label="Links"><a href="${DISCORD}" aria-label="Discord">${BRAND.discord}Discord</a><a href="${PATREON}" aria-label="Patreon">${BRAND.patreon}Patreon</a><a href="${GH}DisDev-Studio" aria-label="GitHub">${BRAND.github}GitHub</a><a href="${DOCS_SITE}" aria-label="GTA Docs">${ICON.book}GTA Docs</a></nav>
+<p>${md(t.contrib)}</p>
 <p>${md(t.support)}</p>
 <p>${esc(t.foot)}</p>
 </div></footer>
