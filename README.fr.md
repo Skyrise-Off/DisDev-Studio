@@ -10,7 +10,7 @@
 [![Patreon](https://img.shields.io/badge/Patreon-support-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff)
 [![GTA Docs](https://img.shields.io/badge/GTA%20Docs-read-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/disdev-gta-docs/)
 
-[Gratuits et open source](#gratuits-et-open-source) · [Scripts payants](#scripts-payants) · [Bientôt](#bientôt) · [English](README.md)
+[Scripts gratuits](#scripts-gratuits) · [Ressources](#ressources-pour-développeurs) · [Scripts payants](#scripts-payants) · [Bientôt](#bientôt) · [English](README.md)
 
 </div>
 
@@ -33,41 +33,52 @@ Trop de serveurs finissent avec un tas de scripts qui ne se ressemblent pas, se 
 
 Nous rendons aussi : les outils dont nous avons eu besoin sont gratuits et open source ci-dessous.
 
-## Gratuits et open source
+## Scripts gratuits
+
+Gratuits et open source, sous licence MIT.
 
 <table>
 <tr>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 <a href="https://github.com/Skyrise-Off/disdev-vehicles"><img src="assets/cover-vehicles.webp" alt="DisDev Vehicles"></a>
 <b><a href="https://github.com/Skyrise-Off/disdev-vehicles">DisDev Vehicles</a></b><br>
-Clés, verrouillage, portières, sièges, coffres, vol et carburant. ESX, QBCore, Qbox. MIT.
+Clés, verrouillage, portières, sièges, coffres, vol et carburant. ESX, QBCore, Qbox.
 </td>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
 <a href="https://github.com/Skyrise-Off/disdev-ipl"><img src="assets/cover-ipl.webp" alt="DisDev IPL"></a>
 <b><a href="https://github.com/Skyrise-Off/disdev-ipl">DisDev IPL</a></b><br>
-Tous les intérieurs et états de la carte de GTA V et GTA Online dans une ressource. Autonome. MIT.
-</td>
-<td width="33%" valign="top">
-<a href="https://github.com/Skyrise-Off/disdev-gta5-minigames"><img src="assets/cover-minigames.webp" alt="DisDev GTA5 Minigames"></a>
-<b><a href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></b><br>
-Piratage, perçage, coffre-fort, empreinte, digicode et tension, avec les écrans du jeu. MIT.
+Tous les intérieurs et états de la carte de GTA V et GTA Online dans une ressource. Autonome.
 </td>
 </tr>
 <tr>
-<td width="33%" valign="top">
+<td width="50%" valign="top">
+<a href="https://github.com/Skyrise-Off/disdev-gta5-minigames"><img src="assets/cover-minigames.webp" alt="DisDev GTA5 Minigames"></a>
+<b><a href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></b><br>
+Piratage, perçage, coffre-fort, empreinte, digicode et tension, avec les écrans du jeu.
+</td>
+<td width="50%" valign="top">
 <a href="https://github.com/Skyrise-Off/disdev-ox-target"><img src="assets/cover-target.webp" alt="DisDev ox_target"></a>
 <b><a href="https://github.com/Skyrise-Off/disdev-ox-target">DisDev ox_target</a></b><br>
-Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'ALT. MIT.
+Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'ALT.
 </td>
-<td width="33%" valign="top">
-<a href="https://github.com/Skyrise-Off/disdev-item-images"><img src="assets/cover-item-images.webp" alt="DisDev Item Images"></a>
-<b><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></b><br>
-Icônes d'objets gratuites pour ox_inventory et qb-inventory, 256 px, fond transparent. CC0.
-</td>
-<td width="33%" valign="top">
+</tr>
+</table>
+
+## Ressources pour développeurs
+
+Des données et des fichiers pour construire vos propres scripts, libres d'usage.
+
+<table>
+<tr>
+<td width="50%" valign="top">
 <a href="https://github.com/Skyrise-Off/disdev-gta-docs"><img src="assets/cover-docs.webp" alt="DisDev GTA Docs"></a>
 <b><a href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></b><br>
 Données de GTA V et bases de FiveM pour les développeurs, en 14 langues. <a href="https://skyrise-off.github.io/disdev-gta-docs/">Lire en ligne</a>. CC0.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Skyrise-Off/disdev-item-images"><img src="assets/cover-item-images.webp" alt="DisDev Item Images"></a>
+<b><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></b><br>
+Icônes d'objets gratuites pour ox_inventory et qb-inventory, 256 px, fond transparent. CC0.
 </td>
 </tr>
 </table>
