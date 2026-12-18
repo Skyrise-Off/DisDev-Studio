@@ -56,7 +56,7 @@ Aussi ouvert : [disdev-versions](https://github.com/Skyrise-Off/disdev-versions)
 
 ## Gratuits et open source
 
-Gratuits et open source, sous licence MIT.
+Des ressources prêtes à l'emploi pour votre serveur, sous licence MIT.
 
 <table>
 <tr>
