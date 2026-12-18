@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/logo.png" alt="Logo DisDev" width="160">
+<img src="assets/banner.jpg" alt="DisDev : scripts FiveM, simples, légers, sûrs" width="100%">
 
 # DisDev
 
