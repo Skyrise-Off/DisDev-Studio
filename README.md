@@ -10,7 +10,7 @@
 [![Patreon](https://img.shields.io/badge/Patreon-support-F96854?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff)
 [![GTA Docs](https://img.shields.io/badge/GTA%20Docs-read-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/disdev-gta-docs/)
 
-[Free scripts](#free-scripts) · [Resources](#resources-for-developers) · [Paid scripts](#paid-scripts) · [Coming soon](#coming-soon) · [Français](README.fr.md)
+[Documentation and resources](#documentation-and-resources) · [Free and open source](#free-and-open-source) · [Paid scripts](#paid-scripts) · [Coming soon](#coming-soon) · [Français](README.fr.md)
 
 </div>
 
@@ -33,7 +33,28 @@ Most servers end up with a pile of scripts that look different, behave different
 
 We also give back: the tools we needed to build our scripts are free and open source below.
 
-## Free scripts
+## Documentation and resources
+
+Data and files to build your own scripts, free to use.
+
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/Skyrise-Off/disdev-gta-docs"><img src="assets/cover-docs.webp" alt="DisDev GTA Docs"></a>
+<b><a href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></b><br>
+GTA V game data and FiveM essentials for developers, in 14 languages. <a href="https://skyrise-off.github.io/disdev-gta-docs/">Read online</a>. CC0.
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/Skyrise-Off/disdev-item-images"><img src="assets/cover-item-images.webp" alt="DisDev Item Images"></a>
+<b><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></b><br>
+Free item icons for ox_inventory and qb-inventory, 256 px, transparent. CC0.
+</td>
+</tr>
+</table>
+
+Also open: [disdev-versions](https://github.com/Skyrise-Off/disdev-versions), the list of latest script versions that our scripts read to tell you about updates (read-only, no data is sent).
+
+## Free and open source
 
 Free and open source, MIT licensed.
 
@@ -63,27 +84,6 @@ Proximity prompts for ox_target: walk up, press E, no more ALT.
 </td>
 </tr>
 </table>
-
-## Resources for developers
-
-Data and files to build your own scripts, free to use.
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/Skyrise-Off/disdev-gta-docs"><img src="assets/cover-docs.webp" alt="DisDev GTA Docs"></a>
-<b><a href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></b><br>
-GTA V game data and FiveM essentials for developers, in 14 languages. <a href="https://skyrise-off.github.io/disdev-gta-docs/">Read online</a>. CC0.
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/Skyrise-Off/disdev-item-images"><img src="assets/cover-item-images.webp" alt="DisDev Item Images"></a>
-<b><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></b><br>
-Free item icons for ox_inventory and qb-inventory, 256 px, transparent. CC0.
-</td>
-</tr>
-</table>
-
-Also open: [disdev-versions](https://github.com/Skyrise-Off/disdev-versions), the list of latest script versions that our scripts read to tell you about updates (read-only, no data is sent).
 
 ## Paid scripts
 
