@@ -16,157 +16,102 @@
 <link rel="alternate" hreflang="fr" href="https://skyrise-off.github.io/DisDev-Studio/fr/">
 <script>try{if(localStorage.getItem("dd-theme")==="light")document.documentElement.classList.add("theme-light")}catch(e){}</script>
 <style>
-:root{--bg:#27262b;--surface:#23252f;--surface2:#292c38;--edge:rgba(255,255,255,.08);--edge2:rgba(255,255,255,.22);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.18);--hero:linear-gradient(135deg,#0b0620 0%,#24104f 55%,#3b1a86 100%);color-scheme:dark}
-.theme-light{--bg:#fff;--surface:#fff;--surface2:#f6f6fa;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.22);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);color-scheme:light}
+:root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);color-scheme:dark}
+.theme-light{--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--link)}
-.wrap{max-width:1100px;margin:0 auto;padding:0 24px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 32px}
 .ico{display:block;flex:none}
 /* top bar */
-.bar{position:fixed;top:0;left:0;right:0;z-index:10;height:56px;background:rgba(20,14,40,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.1)}
-.theme-light .bar{background:rgba(255,255,255,.86);border-bottom-color:rgba(0,0,0,.1)}
-.bar .wrap{display:flex;align-items:center;gap:20px;height:56px}
-.brand{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.theme-light .brand{color:#111}
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;height:64px;background:var(--bar);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}
+.bar .wrap{display:flex;align-items:center;gap:32px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--strong);font-weight:650;text-decoration:none;white-space:nowrap}
 .brand img{width:28px;height:28px}
-.links{display:flex;align-items:center;gap:22px;margin-left:auto}
-.links a{color:#d6cfe6;text-decoration:none;font-size:.92rem}
-.theme-light .links a{color:#4b4a55}
-.links a:hover{color:#fff}
-.theme-light .links a:hover{color:#111}
-.tools{display:flex;align-items:center;gap:6px;margin-left:6px;padding-left:18px;border-left:1px solid rgba(255,255,255,.18)}
-.theme-light .tools{border-left-color:rgba(0,0,0,.18)}
-.tools .lang{font-size:.85rem;color:#d6cfe6;text-decoration:none;padding:0 8px}
-.tools .lang:hover{color:#fff}
-.theme-light .tools .lang{color:#4b4a55}
-.theme-light .tools .lang:hover{color:#111}
-.tools button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;color:#d6cfe6;background:transparent;border:0;border-radius:6px;cursor:pointer}
-.tools button:hover{background:rgba(255,255,255,.1);color:#fff}
-.theme-light .tools button{color:#4b4a55}
-.theme-light .tools button:hover{background:rgba(0,0,0,.06);color:#111}
+.links{display:flex;align-items:center;gap:28px;margin-left:auto}
+.links a,.tools .lang{color:var(--muted);text-decoration:none;font-size:.94rem}
+.links a:hover,.tools .lang:hover{color:var(--strong)}
+.tools{display:flex;align-items:center;gap:8px}
+.tools button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;color:var(--muted);background:transparent;border:0;border-radius:8px;cursor:pointer}
+.tools button:hover{background:var(--surface2);color:var(--strong)}
 .tools svg{width:18px;height:18px}
-/* hero */
-.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:70vh;background:var(--hero);color:#fff;padding:110px 0 150px;border-bottom:1px solid var(--edge);overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url(assets/hero-1x.webp);background-image:image-set(url(assets/hero-1x.webp) 1x,url(assets/hero-2x.webp) 2x);background-size:100% auto;background-position:bottom center;background-repeat:no-repeat}
-.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,6,32,.92) 0%,rgba(11,6,32,.78) 45%,rgba(30,12,80,.25) 100%),linear-gradient(90deg,rgba(11,6,32,.7) 0%,rgba(11,6,32,0) 70%)}
-.hero .wrap{width:100%}
-.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px}
-.hero h1{margin:0 0 18px;max-width:14em;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
-.hero p.lead{margin:0 0 32px;max-width:34em;color:#e4def2;font-size:1.2rem;line-height:1.55}
-.hero .kicker{margin:0 0 14px;color:#c9b6ff;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.hero .proof{margin:28px 0 0;color:#c8c0da;font-size:.88rem}
-.hero img{width:100%;height:auto;max-width:340px;justify-self:center;filter:drop-shadow(0 18px 40px rgba(124,58,237,.45))}
+/* header */
+.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%);padding:176px 0 24px}
+.hero h1{margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
+.hero p.lead{margin:0 0 40px;max-width:36em;color:var(--muted);font-size:1.18rem;line-height:1.6}
+.hero .proof{margin:40px 0 0;color:var(--muted);font-size:.92rem}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent}
+.btn{display:inline-flex;align-items:center;padding:12px 24px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent}
 .btn:hover{filter:brightness(1.12)}
-.btn.alt{background:transparent;border-color:rgba(255,255,255,.35)}
-.btn.alt:hover{background:rgba(255,255,255,.1)}
-.btn.alt-line{background:transparent;color:var(--strong);border-color:var(--edge2)}
-.btn.alt-line:hover{background:var(--surface2)}
-/* sections */
-.stats{border-bottom:1px solid var(--edge);background:var(--surface)}
-.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.stat{padding:26px 20px;border-left:1px solid var(--edge)}
-.stat:first-child{border-left:0;padding-left:0}
-.stat b{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
-.stat span{display:block;margin-top:4px;color:var(--muted);font-size:.88rem}
-.intro{max-width:46em;margin:72px auto 0;text-align:center;font-size:1.12rem;line-height:1.7;color:var(--muted)}
-.eyebrow{margin:0 0 10px;color:var(--link);font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
-.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--edge);border-radius:16px;padding:40px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 32px rgba(0,0,0,.18)}
-.feature h3{margin:0 0 10px;font-size:1.7rem;letter-spacing:-.02em;color:var(--strong)}
-.feature p{margin:0 0 18px;color:var(--muted);max-width:34em}
-.feature .tags{margin-top:0}
-.feature .mark{justify-self:center;width:100%;max-width:220px;color:var(--accent);opacity:.9}
-.feature .mark svg{width:100%;height:auto}
-main>section{padding-top:80px;margin-top:80px;border-top:1px solid var(--edge);scroll-margin-top:30px}
-main>section.first{border-top:0;margin-top:0;padding-top:64px}
-h2{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.025em;color:var(--strong)}
-.sub{margin:0 0 32px;max-width:40em;color:var(--muted);font-size:1.06rem;line-height:1.65}
-.grid{display:grid;gap:20px}
+.btn.line{background:transparent;color:var(--strong);border-color:var(--edge2)}
+.btn.line:hover{background:var(--surface2);filter:none}
+/* blocks */
+main section{padding-top:112px;scroll-margin-top:16px}
+h2{margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.25rem);font-weight:650;line-height:1.15;letter-spacing:-.025em;color:var(--strong)}
+.sub{margin:0 0 48px;max-width:38em;color:var(--muted)}
+.grid{display:grid;gap:24px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
 .grid.two{grid-template-columns:repeat(2,1fr)}
-.grid.four{grid-template-columns:repeat(4,1fr)}
-.std{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
-.std .ico{width:28px;height:28px;color:var(--accent);margin-bottom:14px}
-.theme-light .std .ico{color:#6d28d9}
-.std h3{margin:0 0 6px;font-size:1.05rem;color:var(--strong)}
-.std p{margin:0;font-size:.92rem;color:var(--muted)}
-.std p.proofline{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font-size:.8rem;color:var(--link)}
-/* cards */
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
-.card:hover{transform:translateY(-2px);border-color:rgba(124,58,237,.55);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-2px);border-color:rgba(124,58,237,.6)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.card .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
-.card h3{margin:0 0 6px;font-size:1.15rem}
+.card .body{display:flex;flex-direction:column;flex:1;padding:20px 24px 24px}
+.card h3{margin:0 0 8px;font-size:1.15rem;font-weight:650}
 .card h3 a{color:var(--strong);text-decoration:none}
 .card .stretch::after{content:"";position:absolute;inset:0;z-index:1}
-.card p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.75rem;line-height:1.6;color:var(--muted);background:var(--surface2);border:1px solid var(--edge);text-decoration:none;white-space:nowrap}
-.tag.on{color:#fff;background:#1f9d55;border-color:transparent}
+.card p{margin:0 0 20px;color:var(--muted);font-size:.95rem;line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:.78rem;line-height:1.6;color:var(--muted);background:var(--surface2);border:1px solid var(--edge);text-decoration:none;white-space:nowrap}
 .tag.paid{color:#fff;background:var(--accent);border-color:transparent}
 .tag.status{color:var(--link);background:var(--accent-soft);border-color:transparent}
 .tag.site{position:relative;z-index:2;margin-left:auto;color:var(--link)}
 .tag.site:hover{border-color:var(--accent)}
-.note{margin:22px 0 0;color:var(--muted);font-size:.93rem}
-/* paid and roadmap */
-.panel{display:flex;gap:16px;align-items:flex-start;justify-content:space-between;background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:22px 24px}
-.panel p{margin:0 0 6px;color:var(--muted)}
-.panel p:last-child{margin:0}
-.item{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:20px 22px}
-.item h3{margin:0 0 4px;font-size:1.1rem;color:var(--strong)}
-.item p{margin:0 0 14px;color:var(--muted);font-size:.93rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:999px;background:var(--surface);border:1px solid var(--edge);color:var(--text);font-size:.9rem}
-.sub2{margin:34px 0 0;font-size:1.05rem;color:var(--strong)}
-.support{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:26px 28px}
-.support p{margin:0;max-width:680px;color:var(--muted)}
+.item{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:24px}
+.item h3{margin:0 0 8px;font-size:1.15rem;font-weight:650;color:var(--strong)}
+.item p{margin:0 0 20px;color:var(--muted);font-size:.95rem}
+.cta{margin:40px 0 0}
+/* how we work */
+.how{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:48px}
+.how h3{margin:0 0 12px;font-size:1.1rem;font-weight:650;color:var(--strong)}
+.how p{margin:0;color:var(--muted);font-size:.97rem}
+.how p.proofline{margin-top:16px;color:var(--link);font-size:.85rem}
+.contrib{margin:64px 0 0;padding-top:32px;border-top:1px solid var(--edge);max-width:46em}
+.contrib p{margin:0 0 16px;color:var(--muted)}
 /* footer */
-footer{margin-top:104px;border-top:1px solid var(--edge);padding:56px 0 48px;color:var(--muted);font-size:.9rem}
-footer .wrap{display:grid;grid-template-columns:1.1fr 1fr 1.5fr;gap:48px}
-footer h4{margin:0 0 14px;color:var(--strong);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--strong)}
-.legal{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--edge);font-size:.8rem}
-footer p{margin:0 0 8px}
-.to-top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge2);background:var(--surface);color:var(--strong);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
+footer{margin-top:128px;border-top:1px solid var(--edge);padding:48px 0 56px;color:var(--muted);font-size:.9rem}
+footer nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 24px}
+footer nav a{color:var(--text);text-decoration:none}
+footer nav a:hover{color:var(--strong);text-decoration:underline}
+footer p{margin:0 0 12px;max-width:52em}
+.to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--surface);color:var(--strong);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
 .to-top.on{display:flex}
 .to-top svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:1024px){.grid.four{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.feature .mark{display:none}footer .wrap{grid-template-columns:1fr 1fr}.links a{display:none}.tools{border-left:0;padding-left:0}.hero h1{font-size:2.6rem}}
-@media (max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat{padding:18px 14px}.stat b{font-size:1.6rem}.feature{padding:24px}.hero{min-height:70vh;padding:96px 0 120px}.hero .wrap{grid-template-columns:1fr}.hero img{max-width:104px;order:-1;justify-self:start}.hero h1{font-size:2.1rem}.grid.two,.grid.four{grid-template-columns:1fr}h2{font-size:1.6rem}section{padding-top:52px}footer .wrap{grid-template-columns:1fr;gap:28px}.panel{flex-direction:column}.wrap{padding:0 18px}}
+@media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr;gap:40px}.links a{display:none}}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{padding:120px 0 8px}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}footer{margin-top:88px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
 <header class="bar"><div class="wrap">
 <a class="brand" href="#top"><img src="assets/favicon-32.png" alt="" width="28" height="28">DisDev Studio</a>
-<nav class="links" aria-label="Sections"><a href="#why">Why DisDev</a><a href="#resources">Resources</a><a href="#free">Free scripts</a><a href="#paid">Paid</a><a href="#roadmap">Roadmap</a><a href="#support">Support</a></nav>
+<nav class="links" aria-label="Sections"><a href="#free">Projects</a><a href="#soon">Coming next</a><a href="#how">How we work</a></nav>
 <div class="tools"><a class="lang" href="fr/" hreflang="fr">Français</a><button type="button" id="theme" aria-label="Switch between light and dark theme" title="Switch between light and dark theme"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></button></div>
 </div></header>
-<section class="hero" id="top"><div class="wrap">
-<div><p class="kicker">DisDev Studio</p><h1>FiveM scripts that work the day you install them.</h1><p class="lead">Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.</p><div class="btns"><a class="btn" href="https://discord.gg/DrSNm7w7tP">Join the Discord</a><a class="btn alt" href="#free">Try the free scripts</a></div><p class="proof">6 free open source projects · documentation in 14 languages · contributions to ESX Legacy</p></div>
-<img src="assets/logo.png" alt="" width="420" height="420">
-</div></section>
-<div class="stats"><div class="wrap"><div class="stat"><b>6</b><span>free open source projects</span></div><div class="stat"><b>14</b><span>languages in GTA Docs</span></div><div class="stat"><b>3</b><span>frameworks: ESX, QBCore, Qbox</span></div><div class="stat"><b>MIT · CC0</b><span>open licenses</span></div></div></div>
+<div class="hero" id="top"><div class="wrap">
+<h1>FiveM scripts that work the day you install them.</h1><p class="lead">Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.</p><div class="btns"><a class="btn" href="https://discord.gg/DrSNm7w7tP">Join the Discord</a><a class="btn line" href="#free">Try the free scripts</a></div><p class="proof">6 free open source projects · documentation in 14 languages · contributions to ESX Legacy</p>
+</div></div>
 <main class="wrap">
-<p class="intro">DisDev is an independent studio. We build FiveM scripts with one design language, one set of rules and one ecosystem, so each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need as free and open source projects.</p>
-<section class="first" id="featured"><p class="eyebrow">Featured</p><div class="feature"><div><h3>DisDev Mechanic Works</h3><p>A mechanic and vehicle customization suite for roleplay servers.</p><div class="tags"><span class="tag paid">Paid</span><span class="tag status">Coming soon</span></div></div><div class="mark"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div></div></section>
-<section id="why"><p class="eyebrow">Why DisDev</p><h2>Why DisDev</h2><p class="sub">Four commitments, each with something you can check.</p><div class="grid four"><div class="std"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg><h3>Reviewed before release</h3><p>Every script goes through a security review and a performance review before it ships. The server never trusts the client.</p><p class="proofline">Proof: review gates in our release process</p></div><div class="std"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg><h3>Light on your server</h3><p>We target 0.00 ms on the client at idle and review every loop and thread.</p><p class="proofline">Proof: resmon target in every script spec</p></div><div class="std"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4.1 12 6"/><path d="m5.1 8-2.9-.8"/><path d="m6 12-1.9 2"/><path d="M7.2 2.2 8 5.1"/><path d="M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z"/></svg><h3>Set up in game</h3><p>Settings live in an in-game panel with a start-up assistant. Nothing to edit in files.</p><p class="proofline">Proof: how every new script is built</p></div><div class="std"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg><h3>Open and supported</h3><p>Free scripts are open source under MIT or CC0. Documentation comes in 14 languages. Support runs through tickets on Discord.</p><p class="proofline">Proof: public repositories below</p></div></div></section>
-<section id="resources"><p class="eyebrow">For developers</p><h2>Documentation and resources</h2><p class="sub">Data and files to build your own scripts, free to use.</p><div class="grid two"><article class="card"><img src="assets/cover-docs.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></h3><p>GTA V game data and FiveM essentials for developers, in 14 languages.</p><div class="tags"><span class="tag on">Free</span><span class="tag">CC0</span><a class="tag site" href="https://skyrise-off.github.io/disdev-gta-docs/">Site</a></div></div></article><article class="card"><img src="assets/cover-item-images.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></h3><p>Free item icons for ox_inventory and qb-inventory, 256 px, transparent.</p><div class="tags"><span class="tag on">Free</span><span class="tag">CC0</span><a class="tag site" href="https://skyrise-off.github.io/disdev-item-images/">Site</a></div></div></article></div><p class="note">Also open: <a href="https://github.com/Skyrise-Off/disdev-versions">disdev-versions</a>, the list of latest script versions that our scripts read to tell you about updates (read-only, no data is sent).</p></section>
-<section id="free"><p class="eyebrow">Open source</p><h2>Free and open source</h2><p class="sub">Ready-to-use scripts for your server.</p><div class="grid two"><article class="card"><img src="assets/cover-vehicles.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-vehicles">DisDev Vehicles</a></h3><p>Keys, locks, doors, seats, trunks, theft and fuel.</p><div class="tags"><span class="tag on">Free</span><span class="tag">MIT</span><span class="tag">ESX</span><span class="tag">QBCore</span><span class="tag">Qbox</span></div></div></article><article class="card"><img src="assets/cover-ipl.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-ipl">DisDev IPL</a></h3><p>Every GTA V and GTA Online interior and map state in one resource.</p><div class="tags"><span class="tag on">Free</span><span class="tag">MIT</span><span class="tag">Standalone</span><a class="tag site" href="https://skyrise-off.github.io/disdev-ipl/">Site</a></div></div></article><article class="card"><img src="assets/cover-minigames.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></h3><p>Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.</p><div class="tags"><span class="tag on">Free</span><span class="tag">MIT</span><span class="tag">Standalone</span></div></div></article><article class="card"><img src="assets/cover-target.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-ox-target">DisDev ox_target</a></h3><p>Proximity prompts for ox_target: walk up, press E, no more ALT.</p><div class="tags"><span class="tag on">Free</span><span class="tag">MIT</span><span class="tag">ox_target</span></div></div></article></div></section>
-<section id="paid"><p class="eyebrow">Tebex</p><h2>Paid scripts</h2><p class="sub">Our paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow, for ESX Legacy first, then QBCore and Qbox.</p><div class="panel"><p>The store is not open yet and nothing is for sale today. When it opens, the link will be here and on our <a href="https://discord.gg/DrSNm7w7tP">Discord</a>.</p><span class="tag status">Store not open yet</span></div><p style="margin:20px 0 0"><a class="btn" href="https://discord.gg/DrSNm7w7tP">Get notified on Discord</a></p></section>
-<section id="roadmap"><p class="eyebrow">What's next</p><h2>Roadmap</h2><p class="sub">What is coming, without dates. The live list is the roadmap channel on our <a href="https://discord.gg/DrSNm7w7tP">Discord</a>.</p><div class="grid two"><div class="item"><h3>DisDev Mechanic Works</h3><p>Mechanic and vehicle customization suite.</p><div class="tags"><span class="tag paid">Paid</span><span class="tag status">Coming soon</span></div></div><div class="item"><h3>DisDev HUD</h3><p>A clean in-game HUD.</p><div class="tags"><span class="tag on">Free</span><span class="tag status">Coming soon</span></div></div></div>
-<h3 class="sub2">In development</h3><div class="chips"><span class="chip">DisDev Core<span class="tag on">Free</span></span><span class="chip">Jewelry Heist</span><span class="chip">Gangs</span><span class="chip">Convoy Heist</span><span class="chip">Tablet and mail</span><span class="chip">Police tablet</span><span class="chip">Banking</span><span class="chip">Business tools</span></div></section>
-<section id="contributions"><p class="eyebrow">Upstream</p><h2>Open source contributions</h2><p class="sub">We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946).</p><p><a class="btn alt-line" href="https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off">See our pull requests</a></p></section>
-<section id="support"><div class="support"><div><p class="eyebrow">Community</p><h2>Support the studio</h2><p>The free projects stay free. You can support us on Patreon: it is a donation and does not unlock any script. Questions and bug reports go through a ticket on the <a href="https://discord.gg/DrSNm7w7tP">Discord</a> or an issue on the repository concerned.</p></div><a class="btn" href="https://www.patreon.com/disdevoff">Patreon</a></div></section>
+<section id="free"><h2>Free and open source</h2><p class="sub">Six projects you can install today.</p><div class="grid three"><article class="card"><img src="assets/cover-vehicles.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-vehicles">DisDev Vehicles</a></h3><p>Keys, locks, doors, seats, trunks, theft and fuel.</p><div class="tags"><span class="tag">MIT</span><span class="tag">ESX</span><span class="tag">QBCore</span><span class="tag">Qbox</span></div></div></article><article class="card"><img src="assets/cover-ipl.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-ipl">DisDev IPL</a></h3><p>Every GTA V and GTA Online interior and map state in one resource.</p><div class="tags"><span class="tag">MIT</span><span class="tag">Standalone</span><a class="tag site" href="https://skyrise-off.github.io/disdev-ipl/">Site</a></div></div></article><article class="card"><img src="assets/cover-minigames.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></h3><p>Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.</p><div class="tags"><span class="tag">MIT</span><span class="tag">Standalone</span></div></div></article><article class="card"><img src="assets/cover-target.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-ox-target">DisDev ox_target</a></h3><p>Proximity prompts for ox_target: walk up, press E, no more ALT.</p><div class="tags"><span class="tag">MIT</span><span class="tag">ox_target</span></div></div></article><article class="card"><img src="assets/cover-docs.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></h3><p>GTA V game data and FiveM essentials for developers, in 14 languages.</p><div class="tags"><span class="tag">CC0</span><a class="tag site" href="https://skyrise-off.github.io/disdev-gta-docs/">Site</a></div></div></article><article class="card"><img src="assets/cover-item-images.webp" alt="" width="1536" height="864" loading="lazy"><div class="body"><h3><a class="stretch" href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></h3><p>Free item icons for ox_inventory and qb-inventory, 256 px, transparent.</p><div class="tags"><span class="tag">CC0</span><a class="tag site" href="https://skyrise-off.github.io/disdev-item-images/">Site</a></div></div></article></div></section>
+<section id="soon"><h2>Coming next</h2><p class="sub">The store is not open yet and nothing is for sale today. Paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow, for ESX Legacy first, then QBCore and Qbox. The link will be here and on our <a href="https://discord.gg/DrSNm7w7tP">Discord</a> when it opens.</p><div class="grid two"><div class="item"><h3>DisDev Mechanic Works</h3><p>Mechanic and vehicle customization suite.</p><div class="tags"><span class="tag paid">Paid</span><span class="tag status">Coming soon</span></div></div><div class="item"><h3>DisDev HUD</h3><p>A clean in-game HUD.</p><div class="tags"><span class="tag ">Free</span><span class="tag status">Coming soon</span></div></div></div><p class="cta"><a class="btn" href="https://discord.gg/DrSNm7w7tP">Get notified on Discord</a></p></section>
+<section id="how"><h2>How we work</h2><div class="how"><div><h3>Reviewed before release</h3><p>Every script goes through a security review and a performance review before it ships. The server never trusts the client.</p><p class="proofline">Proof: review gates in our release process</p></div><div><h3>Light on your server</h3><p>We target 0.00 ms on the client at idle and review every loop and thread.</p><p class="proofline">Proof: resmon target in every script spec</p></div><div><h3>Ready to use</h3><p>Settings live in an in-game panel with a start-up assistant. Free scripts are open source under MIT or CC0, with documentation in 14 languages and support through tickets on Discord.</p><p class="proofline">Proof: public repositories above</p></div></div>
+<div class="contrib"><p>We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946).</p><a class="btn line" href="https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off">See our pull requests</a></div></section>
 </main>
 <footer><div class="wrap">
-<div><h4>Projects</h4><ul><li><a href="https://github.com/Skyrise-Off/disdev-vehicles">DisDev Vehicles</a></li><li><a href="https://github.com/Skyrise-Off/disdev-ipl">DisDev IPL</a></li><li><a href="https://github.com/Skyrise-Off/disdev-gta5-minigames">DisDev GTA5 Minigames</a></li><li><a href="https://github.com/Skyrise-Off/disdev-ox-target">DisDev ox_target</a></li><li><a href="https://github.com/Skyrise-Off/disdev-gta-docs">DisDev GTA Docs</a></li><li><a href="https://github.com/Skyrise-Off/disdev-item-images">DisDev Item Images</a></li></ul></div>
-<div><h4>Community</h4><ul><li><a href="https://discord.gg/DrSNm7w7tP">Discord</a></li><li><a href="https://www.patreon.com/disdevoff">Patreon</a></li><li><a href="https://github.com/Skyrise-Off/DisDev-Studio">GitHub</a></li><li><a href="https://skyrise-off.github.io/disdev-gta-docs/">GTA Docs</a></li></ul></div>
-<div><h4>Legal</h4><p>Each project has its own license, shown on its page.</p><p>DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game.</p></div>
+<nav aria-label="Links"><a href="https://discord.gg/DrSNm7w7tP">Discord</a><a href="https://www.patreon.com/disdevoff">Patreon</a><a href="https://github.com/Skyrise-Off/DisDev-Studio">GitHub</a><a href="https://skyrise-off.github.io/disdev-gta-docs/">GTA Docs</a></nav>
+<p>The free projects stay free. <a href="https://www.patreon.com/disdevoff">Patreon</a> is a donation and does not unlock any script. Questions and bug reports go through a ticket on the <a href="https://discord.gg/DrSNm7w7tP">Discord</a> or an issue on the repository concerned.</p>
+<p>DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game. Each project has its own license, shown on its page.</p>
 </div></footer>
 <button type="button" class="to-top" id="totop" aria-label="Back to top" title="Back to top"><svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg></button>
 <script>
