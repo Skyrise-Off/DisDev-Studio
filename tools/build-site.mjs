@@ -19,6 +19,7 @@ const ICON = {
   secure: svg('<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>'),
   ready: svg('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
   sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  wrench: svg('<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>'),
   up: svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
 };
 
@@ -26,11 +27,14 @@ const T = {
   en: {
     lang: 'en', dir: '', other: ['Français', 'fr/'], assets: 'assets/',
     title: 'DisDev Studio',
-    desc: 'DisDev builds FiveM scripts that are simple to use, light on the server and safe by design. Free open source projects and what is coming next.',
-    tag: 'FiveM scripts that are simple to use, light on the server and safe by design.',
-    nav: ['Standards', 'Resources', 'Free scripts', 'Paid', 'Roadmap', 'Support'],
-    intro: 'DisDev is an independent studio that builds FiveM scripts the way a larger studio would: one design language, one set of rules, one ecosystem. Each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need to build them as free and open source projects.',
-    std: ['Our standards', 'What every script has to meet before it ships.', [['simple', 'Simple', 'One obvious action per screen, advanced options folded away.'], ['fast', 'Optimized', 'Built to idle at 0.00 ms on the client and stay low in use.'], ['secure', 'Secure', 'The server never trusts the client.'], ['ready', 'Ready to use', 'Add the resource and it works. Settings live in an in-game panel.']]],
+    desc: 'FiveM scripts that work the day you install them. Free open source projects, and paid scripts coming to Tebex.',
+    tag: 'FiveM scripts that work the day you install them.',
+    sub: 'Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.',
+    proof: '6 free open source projects · documentation in 14 languages · contributions to ESX Legacy',
+    cta: ['Join the Discord', 'Try the free scripts'],
+    nav: ['Why DisDev', 'Resources', 'Free scripts', 'Paid', 'Roadmap', 'Support'],
+    intro: 'DisDev is an independent studio. We build FiveM scripts with one design language, one set of rules and one ecosystem, so each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need as free and open source projects.',
+    std: ['Why DisDev', 'Four commitments, each with something you can check.', [['secure', 'Reviewed before release', 'Every script goes through a security review and a performance review before it ships. The server never trusts the client.', 'Proof: review gates in our release process'], ['fast', 'Light on your server', 'We target 0.00 ms on the client at idle and review every loop and thread.', 'Proof: resmon target in every script spec'], ['simple', 'Set up in game', 'Settings live in an in-game panel with a start-up assistant. Nothing to edit in files.', 'Proof: how every new script is built'], ['ready', 'Open and supported', 'Free scripts are open source under MIT or CC0. Documentation comes in 14 languages. Support runs through tickets on Discord.', 'Proof: public repositories below']]],
     res: ['Documentation and resources', 'Data and files to build your own scripts, free to use.'],
     free: ['Free and open source', 'Ready-to-use scripts for your server.'],
     site: 'Site', free_tag: 'Free', standalone: 'Standalone',
@@ -45,16 +49,25 @@ const T = {
     c: { d: 'GTA V game data and FiveM essentials for developers, in 14 languages.', im: 'Free item icons for ox_inventory and qb-inventory, 256 px, transparent.', v: 'Keys, locks, doors, seats, trunks, theft and fuel.', i: 'Every GTA V and GTA Online interior and map state in one resource.', m: "Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.", t: 'Proximity prompts for ox_target: walk up, press E, no more ALT.' },
     lic: 'Each project has its own license, shown on its page.',
     foot: 'DisDev is an independent studio. It is not affiliated with, endorsed by or sponsored by Rockstar Games, Take-Two Interactive, Cfx.re or Tebex. Our resources ship no file of the game.',
+    contrib: ['Open source contributions', 'We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946).', 'See our pull requests'],
+    paidCta: 'Get notified on Discord',
     theme: 'Switch between light and dark theme', top: 'Back to top', menu: 'Sections',
+    eb: { feat: 'Featured', std: 'Why DisDev', contrib: 'Upstream', res: 'For developers', free: 'Open source', paid: 'Tebex', road: "What's next", sup: 'Community' },
+    stats: [['6', 'free open source projects'], ['14', 'languages in GTA Docs'], ['3', 'frameworks: ESX, QBCore, Qbox'], ['MIT · CC0', 'open licenses']],
+    feat: ['DisDev Mechanic Works', 'A mechanic and vehicle customization suite for roleplay servers.', 'Paid', 'Coming soon'],
+    cols: ['Projects', 'Community', 'Legal'], rm: 'Roadmap on Discord',
   },
   fr: {
     lang: 'fr', dir: 'fr/', other: ['English', '../'], assets: '../assets/',
     title: 'DisDev Studio',
-    desc: 'DisDev fabrique des scripts FiveM simples à utiliser, légers pour le serveur et sûrs par conception. Projets gratuits et open source, et ce qui arrive.',
-    tag: 'Des scripts FiveM simples à utiliser, légers pour le serveur et sûrs par conception.',
-    nav: ['Standards', 'Ressources', 'Scripts gratuits', 'Payants', 'Feuille de route', 'Soutien'],
-    intro: "DisDev est un studio indépendant qui fabrique des scripts FiveM comme le ferait un grand studio : un seul langage visuel, un seul jeu de règles, un seul écosystème. Chaque script marche seul et s'accorde avec les autres. Nous commençons sur ESX Legacy, puis portons vers QBCore et Qbox, et nous publions les outils dont nous avons besoin en projets gratuits et open source.",
-    std: ['Nos standards', 'Ce que chaque script doit respecter avant de sortir.', [['simple', 'Simple', 'Une action évidente par écran, les options avancées repliées.'], ['fast', 'Optimisé', 'Conçu pour rester à 0,00 ms côté client au repos et bas en usage.'], ['secure', 'Sûr', 'Le serveur ne fait jamais confiance au client.'], ['ready', "Prêt à l'emploi", 'On ajoute la ressource et ça marche. Les réglages sont dans un panneau en jeu.']]],
+    desc: "Des scripts FiveM qui marchent dès le jour de l'installation. Projets gratuits et open source, et scripts payants bientôt sur Tebex.",
+    tag: "Des scripts FiveM qui marchent dès le jour de l'installation.",
+    sub: 'Légers pour votre serveur, audités pour la sécurité et finis au niveau premium. Nos scripts gratuits sont open source dès aujourd\'hui. Nos scripts payants arrivent sur Tebex.',
+    proof: '6 projets gratuits et open source · documentation en 14 langues · contributions à ESX Legacy',
+    cta: ['Rejoindre le Discord', 'Essayer les scripts gratuits'],
+    nav: ['Pourquoi DisDev', 'Ressources', 'Scripts gratuits', 'Payants', 'Feuille de route', 'Soutien'],
+    intro: "DisDev est un studio indépendant. Nous fabriquons des scripts FiveM avec un seul langage visuel, un seul jeu de règles et un seul écosystème : chaque script marche seul et s'accorde avec les autres. Nous commençons sur ESX Legacy, puis portons vers QBCore et Qbox, et nous publions nos outils en projets gratuits et open source.",
+    std: ['Pourquoi DisDev', 'Quatre engagements, chacun avec de quoi le vérifier.', [['secure', 'Audité avant la sortie', "Chaque script passe une revue de sécurité et une revue de performance avant de sortir. Le serveur ne fait jamais confiance au client.", 'Preuve : étapes de revue de notre processus de sortie'], ['fast', 'Léger pour votre serveur', "Nous visons 0,00 ms côté client au repos et relisons chaque boucle et chaque thread.", 'Preuve : objectif resmon dans chaque spécification'], ['simple', 'Réglé en jeu', "Les réglages sont dans un panneau en jeu, avec un assistant de démarrage. Aucun fichier à modifier.", 'Preuve : la façon dont chaque nouveau script est construit'], ['ready', 'Ouvert et suivi', "Les scripts gratuits sont open source sous licence MIT ou CC0. La documentation existe en 14 langues. Le support passe par des tickets sur Discord.", 'Preuve : les dépôts publics ci-dessous']]],
     res: ['Documentation et ressources', "Des données et des fichiers pour construire vos propres scripts, libres d'usage."],
     free: ['Gratuits et open source', "Des scripts prêts à l'emploi pour votre serveur."],
     site: 'Site', free_tag: 'Gratuit', standalone: 'Autonome',
@@ -69,11 +82,17 @@ const T = {
     c: { d: 'Données de GTA V et bases de FiveM pour les développeurs, en 14 langues.', im: "Icônes d'objets gratuites pour ox_inventory et qb-inventory, 256 px, fond transparent.", v: 'Clés, verrouillage, portières, sièges, coffres, vol et carburant.', i: 'Tous les intérieurs et états de la carte de GTA V et GTA Online dans une ressource.', m: 'Piratage, perçage, coffre-fort, empreinte, digicode et tension, avec les écrans du jeu.', t: "Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'ALT." },
     lic: 'Chaque projet a sa propre licence, indiquée sur sa page.',
     foot: "DisDev est un studio indépendant. Il n'est ni affilié à Rockstar Games, Take-Two Interactive, Cfx.re ou Tebex, ni approuvé ou parrainé par eux. Nos ressources ne contiennent aucun fichier du jeu.",
+    contrib: ['Contributions open source', "Nous renvoyons nos correctifs à ESX Legacy. Une de nos pull requests est fusionnée : un correctif des coordonnées de téléportation qui faisait planter le client (#1934). Douze autres sont ouvertes et attendent une relecture (#1935 à #1946).", 'Voir nos pull requests'],
+    paidCta: 'Être prévenu sur Discord',
     theme: 'Passer du thème clair au thème sombre', top: 'Haut de page', menu: 'Sections',
+    eb: { feat: 'À la une', std: 'Pourquoi DisDev', contrib: 'En amont', res: 'Pour les développeurs', free: 'Open source', paid: 'Tebex', road: 'À venir', sup: 'Communauté' },
+    stats: [['6', 'projets gratuits et open source'], ['14', 'langues dans GTA Docs'], ['3', 'frameworks : ESX, QBCore, Qbox'], ['MIT · CC0', 'licences ouvertes']],
+    feat: ['DisDev Mechanic Works', 'Une suite de mécanique et de personnalisation de véhicules pour serveurs roleplay.', 'Payant', 'Bientôt'],
+    cols: ['Projets', 'Communauté', 'Mentions légales'], rm: 'Feuille de route sur Discord',
   },
 };
 
-const ids = ['standards', 'resources', 'free', 'paid', 'roadmap', 'support'];
+const ids = ['why', 'resources', 'free', 'paid', 'roadmap', 'support'];
 
 function build(t) {
   // Whole card opens the repository (stretched link on the name); the small "Site" chip sits above it.
@@ -130,32 +149,54 @@ a{color:var(--link)}
 .theme-light .tools button:hover{background:rgba(0,0,0,.06);color:#111}
 .tools svg{width:18px;height:18px}
 /* hero */
-.hero{background:var(--hero);color:#fff;padding:120px 0 72px;border-bottom:1px solid var(--edge)}
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;min-height:70vh;background:var(--hero);color:#fff;padding:110px 0 150px;border-bottom:1px solid var(--edge);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:100% auto;background-position:bottom center;background-repeat:no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,6,32,.92) 0%,rgba(11,6,32,.78) 45%,rgba(30,12,80,.25) 100%),linear-gradient(90deg,rgba(11,6,32,.7) 0%,rgba(11,6,32,0) 70%)}
+.hero .wrap{width:100%}
 .hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;align-items:center;gap:40px}
-.hero h1{margin:0 0 14px;font-size:3rem;line-height:1.1;letter-spacing:-.02em}
-.hero p{margin:0 0 28px;max-width:560px;color:#d6cfe6;font-size:1.2rem}
+.hero h1{margin:0 0 18px;max-width:14em;font-size:clamp(2.2rem,4.6vw,3.4rem);line-height:1.05;letter-spacing:-.03em}
+.hero p.lead{margin:0 0 32px;max-width:34em;color:#e4def2;font-size:1.2rem;line-height:1.55}
+.hero .kicker{margin:0 0 14px;color:#c9b6ff;font-size:.8rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero .proof{margin:28px 0 0;color:#c8c0da;font-size:.88rem}
 .hero img{width:100%;height:auto;max-width:340px;justify-self:center;filter:drop-shadow(0 18px 40px rgba(124,58,237,.45))}
 .btns{display:flex;flex-wrap:wrap;gap:12px}
 .btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;border:1px solid transparent}
 .btn:hover{filter:brightness(1.12)}
 .btn.alt{background:transparent;border-color:rgba(255,255,255,.35)}
 .btn.alt:hover{background:rgba(255,255,255,.1)}
+.btn.alt-line{background:transparent;color:var(--strong);border-color:var(--edge2)}
+.btn.alt-line:hover{background:var(--surface2)}
 /* sections */
-.intro{max-width:780px;margin:64px auto 0;text-align:center;font-size:1.08rem;color:var(--muted)}
-section{padding:72px 0 0;scroll-margin-top:40px}
-h2{margin:0 0 8px;font-size:2rem;line-height:1.2;letter-spacing:-.01em;color:var(--strong)}
-.sub{margin:0 0 28px;color:var(--muted);font-size:1.05rem}
+.stats{border-bottom:1px solid var(--edge);background:var(--surface)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 20px;border-left:1px solid var(--edge)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:2rem;line-height:1.1;letter-spacing:-.02em;color:var(--strong)}
+.stat span{display:block;margin-top:4px;color:var(--muted);font-size:.88rem}
+.intro{max-width:46em;margin:72px auto 0;text-align:center;font-size:1.12rem;line-height:1.7;color:var(--muted)}
+.eyebrow{margin:0 0 10px;color:var(--link);font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.feature{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;background:linear-gradient(135deg,var(--surface),var(--surface2));border:1px solid var(--edge);border-radius:16px;padding:40px;box-shadow:0 1px 2px rgba(0,0,0,.2),0 12px 32px rgba(0,0,0,.18)}
+.feature h3{margin:0 0 10px;font-size:1.7rem;letter-spacing:-.02em;color:var(--strong)}
+.feature p{margin:0 0 18px;color:var(--muted);max-width:34em}
+.feature .tags{margin-top:0}
+.feature .mark{justify-self:center;width:100%;max-width:220px;color:var(--accent);opacity:.9}
+.feature .mark svg{width:100%;height:auto}
+main>section{padding-top:80px;margin-top:80px;border-top:1px solid var(--edge);scroll-margin-top:30px}
+main>section.first{border-top:0;margin-top:0;padding-top:64px}
+h2{margin:0 0 10px;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.15;letter-spacing:-.025em;color:var(--strong)}
+.sub{margin:0 0 32px;max-width:40em;color:var(--muted);font-size:1.06rem;line-height:1.65}
 .grid{display:grid;gap:20px}
 .grid.two{grid-template-columns:repeat(2,1fr)}
 .grid.four{grid-template-columns:repeat(4,1fr)}
-.std{background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:22px}
+.std{background:var(--surface);border:1px solid var(--edge);border-radius:12px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.18)}
 .std .ico{width:28px;height:28px;color:var(--accent);margin-bottom:14px}
 .theme-light .std .ico{color:#6d28d9}
 .std h3{margin:0 0 6px;font-size:1.05rem;color:var(--strong)}
 .std p{margin:0;font-size:.92rem;color:var(--muted)}
+.std p.proofline{margin-top:14px;padding-top:12px;border-top:1px solid var(--edge);font-size:.8rem;color:var(--link)}
 /* cards */
-.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:14px;overflow:hidden;transition:transform .18s,border-color .18s,box-shadow .18s}
-.card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 10px 30px rgba(124,58,237,.22)}
+.card{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--edge);border-radius:12px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.18);transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-2px);border-color:rgba(124,58,237,.55);box-shadow:0 8px 24px rgba(0,0,0,.22)}
 .card img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .card .body{display:flex;flex-direction:column;flex:1;padding:16px 18px 18px}
 .card h3{margin:0 0 6px;font-size:1.15rem}
@@ -183,18 +224,20 @@ h2{margin:0 0 8px;font-size:2rem;line-height:1.2;letter-spacing:-.01em;color:var
 .support{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:var(--surface);border:1px solid var(--edge);border-radius:14px;padding:26px 28px}
 .support p{margin:0;max-width:680px;color:var(--muted)}
 /* footer */
-footer{margin-top:88px;border-top:1px solid var(--edge);padding:36px 0 44px;color:var(--muted);font-size:.88rem}
-footer .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:40px}
+footer{margin-top:104px;border-top:1px solid var(--edge);padding:56px 0 48px;color:var(--muted);font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.1fr 1fr 1.5fr;gap:48px}
+footer h4{margin:0 0 14px;color:var(--strong);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 footer a{color:var(--muted);text-decoration:none}
 footer a:hover{color:var(--strong)}
-.foot-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 12px}
+.legal{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--edge);font-size:.8rem}
 footer p{margin:0 0 8px}
 .to-top{position:fixed;right:18px;bottom:18px;width:42px;height:42px;border-radius:50%;border:1px solid var(--edge2);background:var(--surface);color:var(--strong);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
 .to-top.on{display:flex}
 .to-top svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:1024px){.grid.four{grid-template-columns:repeat(2,1fr)}.links a{display:none}.tools{border-left:0;padding-left:0}.hero h1{font-size:2.6rem}}
-@media (max-width:760px){.hero{padding:96px 0 48px}.hero .wrap{grid-template-columns:1fr}.hero img{max-width:104px;order:-1;justify-self:start}.hero h1{font-size:2.1rem}.grid.two,.grid.four{grid-template-columns:1fr}h2{font-size:1.6rem}section{padding-top:52px}footer .wrap{grid-template-columns:1fr;gap:20px}.panel{flex-direction:column}.wrap{padding:0 18px}}
+@media (max-width:1024px){.grid.four{grid-template-columns:repeat(2,1fr)}.feature{grid-template-columns:1fr}.feature .mark{display:none}footer .wrap{grid-template-columns:1fr 1fr}.links a{display:none}.tools{border-left:0;padding-left:0}.hero h1{font-size:2.6rem}}
+@media (max-width:760px){.stats .wrap{grid-template-columns:1fr 1fr}.stat:nth-child(3){border-left:0;padding-left:0}.stat{padding:18px 14px}.stat b{font-size:1.6rem}.feature{padding:24px}.hero{min-height:70vh;padding:96px 0 120px}.hero .wrap{grid-template-columns:1fr}.hero img{max-width:104px;order:-1;justify-self:start}.hero h1{font-size:2.1rem}.grid.two,.grid.four{grid-template-columns:1fr}h2{font-size:1.6rem}section{padding-top:52px}footer .wrap{grid-template-columns:1fr;gap:28px}.panel{flex-direction:column}.wrap{padding:0 18px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -204,23 +247,27 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 <nav class="links" aria-label="${t.menu}">${nav}</nav>
 <div class="tools"><a class="lang" href="${t.other[1]}" hreflang="${t.lang === 'en' ? 'fr' : 'en'}">${t.other[0]}</a><button type="button" id="theme" aria-label="${t.theme}" title="${t.theme}">${ICON.sun}</button></div>
 </div></header>
-<section class="hero" id="top" style="padding-top:120px"><div class="wrap">
-<div><h1>DisDev Studio</h1><p>${esc(t.tag)}</p><div class="btns"><a class="btn" href="${DISCORD}">Discord</a><a class="btn alt" href="${GH}DisDev-Studio">GitHub</a></div></div>
+<section class="hero" id="top"><div class="wrap">
+<div><p class="kicker">DisDev Studio</p><h1>${esc(t.tag)}</h1><p class="lead">${esc(t.sub)}</p><div class="btns"><a class="btn" href="${DISCORD}">${t.cta[0]}</a><a class="btn alt" href="#free">${t.cta[1]}</a></div><p class="proof">${esc(t.proof)}</p></div>
 <img src="${t.assets}logo.png" alt="" width="420" height="420">
 </div></section>
+<div class="stats"><div class="wrap">${t.stats.map((x) => `<div class="stat"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div></div>
 <main class="wrap">
 <p class="intro">${esc(t.intro)}</p>
-<section id="standards"><h2>${t.std[0]}</h2><p class="sub">${esc(t.std[1])}</p><div class="grid four">${t.std[2].map((s) => `<div class="std">${ICON[s[0]]}<h3>${s[1]}</h3><p>${esc(s[2])}</p></div>`).join('')}</div></section>
-<section id="resources"><h2>${t.res[0]}</h2><p class="sub">${esc(t.res[1])}</p><div class="grid two">${card('disdev-gta-docs', 'docs', 'DisDev GTA Docs', t.c.d, [free, cc0], DOCS_SITE)}${card('disdev-item-images', 'item-images', 'DisDev Item Images', t.c.im, [free, cc0], PAGES + 'disdev-item-images/')}</div><p class="note">${md(t.ver)}</p></section>
-<section id="free"><h2>${t.free[0]}</h2><p class="sub">${esc(t.free[1])}</p><div class="grid two">${card('disdev-vehicles', 'vehicles', 'DisDev Vehicles', t.c.v, [free, mit, ['ESX', ''], ['QBCore', ''], ['Qbox', '']])}${card('disdev-ipl', 'ipl', 'DisDev IPL', t.c.i, [free, mit, [t.standalone, '']], PAGES + 'disdev-ipl/')}${card('disdev-gta5-minigames', 'minigames', 'DisDev GTA5 Minigames', t.c.m, [free, mit, [t.standalone, '']])}${card('disdev-ox-target', 'target', 'DisDev ox_target', t.c.t, [free, mit, ['ox_target', '']])}</div></section>
-<section id="paid"><h2>${t.paid[0]}</h2><p class="sub">${esc(t.paid[1])}</p><div class="panel"><p>${md(t.paid[2])}</p><span class="tag status">${t.paid[3]}</span></div></section>
-<section id="roadmap"><h2>${t.road[0]}</h2><p class="sub">${md(t.road[1])}</p><div class="grid two">${t.soon.map((s) => `<div class="item"><h3>${s[0]}</h3><p>${esc(s[1])}</p><div class="tags"><span class="tag ${s[2] === 'Free' || s[2] === 'Gratuit' ? 'on' : 'paid'}">${s[2]}</span><span class="tag status">${s[3]}</span></div></div>`).join('')}</div>
+<section class="first" id="featured"><p class="eyebrow">${t.eb.feat}</p><div class="feature"><div><h3>${t.feat[0]}</h3><p>${esc(t.feat[1])}</p><div class="tags"><span class="tag paid">${t.feat[2]}</span><span class="tag status">${t.feat[3]}</span></div></div><div class="mark">${ICON.wrench}</div></div></section>
+<section id="why"><p class="eyebrow">${t.eb.std}</p><h2>${t.std[0]}</h2><p class="sub">${esc(t.std[1])}</p><div class="grid four">${t.std[2].map((s) => `<div class="std">${ICON[s[0]]}<h3>${s[1]}</h3><p>${esc(s[2])}</p><p class="proofline">${esc(s[3])}</p></div>`).join('')}</div></section>
+<section id="resources"><p class="eyebrow">${t.eb.res}</p><h2>${t.res[0]}</h2><p class="sub">${esc(t.res[1])}</p><div class="grid two">${card('disdev-gta-docs', 'docs', 'DisDev GTA Docs', t.c.d, [free, cc0], DOCS_SITE)}${card('disdev-item-images', 'item-images', 'DisDev Item Images', t.c.im, [free, cc0], PAGES + 'disdev-item-images/')}</div><p class="note">${md(t.ver)}</p></section>
+<section id="free"><p class="eyebrow">${t.eb.free}</p><h2>${t.free[0]}</h2><p class="sub">${esc(t.free[1])}</p><div class="grid two">${card('disdev-vehicles', 'vehicles', 'DisDev Vehicles', t.c.v, [free, mit, ['ESX', ''], ['QBCore', ''], ['Qbox', '']])}${card('disdev-ipl', 'ipl', 'DisDev IPL', t.c.i, [free, mit, [t.standalone, '']], PAGES + 'disdev-ipl/')}${card('disdev-gta5-minigames', 'minigames', 'DisDev GTA5 Minigames', t.c.m, [free, mit, [t.standalone, '']])}${card('disdev-ox-target', 'target', 'DisDev ox_target', t.c.t, [free, mit, ['ox_target', '']])}</div></section>
+<section id="paid"><p class="eyebrow">${t.eb.paid}</p><h2>${t.paid[0]}</h2><p class="sub">${esc(t.paid[1])}</p><div class="panel"><p>${md(t.paid[2])}</p><span class="tag status">${t.paid[3]}</span></div><p style="margin:20px 0 0"><a class="btn" href="${DISCORD}">${t.paidCta}</a></p></section>
+<section id="roadmap"><p class="eyebrow">${t.eb.road}</p><h2>${t.road[0]}</h2><p class="sub">${md(t.road[1])}</p><div class="grid two">${t.soon.map((s) => `<div class="item"><h3>${s[0]}</h3><p>${esc(s[1])}</p><div class="tags"><span class="tag ${s[2] === 'Free' || s[2] === 'Gratuit' ? 'on' : 'paid'}">${s[2]}</span><span class="tag status">${s[3]}</span></div></div>`).join('')}</div>
 <h3 class="sub2">${t.devH}</h3><div class="chips">${t.dev.map((d) => `<span class="chip">${d[0]}${d[1] ? `<span class="tag on">${d[1]}</span>` : ''}</span>`).join('')}</div></section>
-<section id="support"><div class="support"><div><h2>${t.sup[0]}</h2><p>${md(t.sup[1])}</p></div><a class="btn" href="${PATREON}">Patreon</a></div></section>
+<section id="contributions"><p class="eyebrow">${t.eb.contrib}</p><h2>${t.contrib[0]}</h2><p class="sub">${esc(t.contrib[1])}</p><p><a class="btn alt-line" href="https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off">${t.contrib[2]}</a></p></section>
+<section id="support"><div class="support"><div><p class="eyebrow">${t.eb.sup}</p><h2>${t.sup[0]}</h2><p>${md(t.sup[1])}</p></div><a class="btn" href="${PATREON}">Patreon</a></div></section>
 </main>
 <footer><div class="wrap">
-<div><p class="foot-links"><a href="${DISCORD}">Discord</a><a href="${GH}DisDev-Studio">GitHub</a><a href="${PATREON}">Patreon</a><a href="${DOCS_SITE}">GTA Docs</a></p><p>${esc(t.lic)}</p></div>
-<div><p>${esc(t.foot)}</p></div>
+<div><h4>${t.cols[0]}</h4><ul><li><a href="${GH}disdev-vehicles">DisDev Vehicles</a></li><li><a href="${GH}disdev-ipl">DisDev IPL</a></li><li><a href="${GH}disdev-gta5-minigames">DisDev GTA5 Minigames</a></li><li><a href="${GH}disdev-ox-target">DisDev ox_target</a></li><li><a href="${GH}disdev-gta-docs">DisDev GTA Docs</a></li><li><a href="${GH}disdev-item-images">DisDev Item Images</a></li></ul></div>
+<div><h4>${t.cols[1]}</h4><ul><li><a href="${DISCORD}">Discord</a></li><li><a href="${PATREON}">Patreon</a></li><li><a href="${GH}DisDev-Studio">GitHub</a></li><li><a href="${DOCS_SITE}">GTA Docs</a></li></ul></div>
+<div><h4>${t.cols[2]}</h4><p>${esc(t.lic)}</p><p>${esc(t.foot)}</p></div>
 </div></footer>
 <button type="button" class="to-top" id="totop" aria-label="${t.top}" title="${t.top}">${ICON.up}</button>
 <script>

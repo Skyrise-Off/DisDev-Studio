@@ -4,24 +4,32 @@
 
 # DisDev Studio
 
-**Des scripts FiveM simples à utiliser, légers pour le serveur et sûrs par conception.**
+**Des scripts FiveM qui marchent dès le jour de l'installation.**
+
+Légers pour votre serveur, audités pour la sécurité et finis au niveau premium. Nos scripts gratuits sont open source dès aujourd'hui. Nos scripts payants arrivent sur Tebex.
+
+<sub>6 projets gratuits et open source · documentation en 14 langues · contributions à ESX Legacy</sub>
 
 [![Discord](https://img.shields.io/badge/Discord-7C3AED?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/DrSNm7w7tP) [![Patreon](https://img.shields.io/badge/Patreon-7C3AED?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff) [![Website](https://img.shields.io/badge/Website-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/DisDev-Studio/) [![GTA Docs](https://img.shields.io/badge/GTA%20Docs-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/disdev-gta-docs/)
 
-[Documentation et ressources](#documentation-et-ressources) · [Gratuits et open source](#gratuits-et-open-source) · [Scripts payants](#scripts-payants) · [Bientôt](#bientôt) · [English](README.md)
+[Pourquoi DisDev](#pourquoi-disdev) · [Documentation et ressources](#documentation-et-ressources) · [Gratuits et open source](#gratuits-et-open-source) · [Scripts payants](#scripts-payants) · [Bientôt](#bientôt) · [English](README.md)
 
 </div>
 
-DisDev est un studio indépendant qui fabrique des scripts FiveM comme le ferait un grand studio : un seul langage visuel, un seul jeu de règles, un seul écosystème. Chaque script marche seul et s'accorde avec les autres. Nous commençons sur ESX Legacy, puis portons vers QBCore et Qbox, et nous publions les outils dont nous avons besoin en projets gratuits et open source.
+DisDev est un studio indépendant. Nous fabriquons des scripts FiveM avec un seul langage visuel, un seul jeu de règles et un seul écosystème : chaque script marche seul et s'accorde avec les autres. Nous commençons sur ESX Legacy, puis portons vers QBCore et Qbox, et nous publions nos outils en projets gratuits et open source.
 
-## Nos standards
+**[Rejoindre le Discord](https://discord.gg/DrSNm7w7tP)** · **[Essayer les scripts gratuits](#gratuits-et-open-source)**
+
+## Pourquoi DisDev
+
+Quatre engagements, chacun avec de quoi le vérifier.
 
 <table>
 <tr>
-<td width="25%" valign="top" align="center">🧩<br><b>Simple</b><br>Une action évidente par écran, les options avancées repliées.</td>
-<td width="25%" valign="top" align="center">⚡<br><b>Optimisé</b><br>Conçu pour rester à 0,00 ms côté client au repos et bas en usage.</td>
-<td width="25%" valign="top" align="center">🔒<br><b>Sûr</b><br>Le serveur ne fait jamais confiance au client.</td>
-<td width="25%" valign="top" align="center">📦<br><b>Prêt à l'emploi</b><br>On ajoute la ressource et ça marche. Les réglages sont dans un panneau en jeu.</td>
+<td width="25%" valign="top" align="center">🔒<br><b>Audité avant la sortie</b><br>Chaque script passe une revue de sécurité et une revue de performance avant de sortir. Le serveur ne fait jamais confiance au client.<br><sub>Preuve : étapes de revue de notre processus de sortie</sub></td>
+<td width="25%" valign="top" align="center">⚡<br><b>Léger pour votre serveur</b><br>Nous visons 0,00 ms côté client au repos et relisons chaque boucle et chaque thread.<br><sub>Preuve : objectif resmon dans chaque spécification</sub></td>
+<td width="25%" valign="top" align="center">🧩<br><b>Réglé en jeu</b><br>Les réglages sont dans un panneau en jeu, avec un assistant de démarrage. Aucun fichier à modifier.<br><sub>Preuve : la façon dont chaque nouveau script est construit</sub></td>
+<td width="25%" valign="top" align="center">📦<br><b>Ouvert et suivi</b><br>Les scripts gratuits sont open source sous licence MIT ou CC0. La documentation existe en 14 langues. Le support passe par des tickets sur Discord.<br><sub>Preuve : les dépôts publics ci-dessous</sub></td>
 </tr>
 </table>
 
@@ -81,7 +89,7 @@ Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'AL
 
 Nos scripts payants seront vendus sur Tebex, protégés par le Cfx Asset Escrow officiel, pour ESX Legacy d'abord, puis QBCore et Qbox.
 
-**La boutique n'est pas encore ouverte et rien n'est en vente aujourd'hui.** À l'ouverture, le lien sera ici et sur notre [Discord](https://discord.gg/DrSNm7w7tP).
+**La boutique n'est pas encore ouverte et rien n'est en vente aujourd'hui.** [Soyez prévenu sur Discord](https://discord.gg/DrSNm7w7tP) à l'ouverture.
 
 ## Bientôt
 
@@ -91,6 +99,10 @@ Nos scripts payants seront vendus sur Tebex, protégés par le Cfx Asset Escrow 
 | **DisDev HUD** : un HUD en jeu propre | Gratuit | Bientôt |
 
 **En développement**, sans date : DisDev Core (gratuit), Jewelry Heist, Gangs, Convoy Heist, puis une tablette avec messagerie, une tablette de police, la banque et des outils d'entreprise. La liste à jour est le salon roadmap de notre [Discord](https://discord.gg/DrSNm7w7tP).
+
+## Contributions open source
+
+Nous renvoyons nos correctifs à ESX Legacy. Une de nos pull requests est fusionnée : un correctif des coordonnées de téléportation qui faisait planter le client (#1934). Douze autres sont ouvertes et attendent une relecture (#1935 à #1946). [Voir nos pull requests](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off).
 
 ## Soutenir le studio
 

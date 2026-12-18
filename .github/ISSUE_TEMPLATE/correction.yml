@@ -1,0 +1,11 @@
+name: Correction
+description: A wrong or broken link, a typo, or a statement that is no longer true.
+labels: [documentation]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: Where you saw it (README, English or French page of the site) and what it should say.
+    validations:
+      required: true

@@ -4,24 +4,32 @@
 
 # DisDev Studio
 
-**FiveM scripts that are simple to use, light on the server and safe by design.**
+**FiveM scripts that work the day you install them.**
+
+Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.
+
+<sub>6 free open source projects · documentation in 14 languages · contributions to ESX Legacy</sub>
 
 [![Discord](https://img.shields.io/badge/Discord-7C3AED?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/DrSNm7w7tP) [![Patreon](https://img.shields.io/badge/Patreon-7C3AED?style=for-the-badge&logo=patreon&logoColor=white)](https://www.patreon.com/disdevoff) [![Website](https://img.shields.io/badge/Website-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/DisDev-Studio/) [![GTA Docs](https://img.shields.io/badge/GTA%20Docs-7C3AED?style=for-the-badge)](https://skyrise-off.github.io/disdev-gta-docs/)
 
-[Documentation and resources](#documentation-and-resources) · [Free and open source](#free-and-open-source) · [Paid scripts](#paid-scripts) · [Coming soon](#coming-soon) · [Français](README.fr.md)
+[Why DisDev](#why-disdev) · [Documentation and resources](#documentation-and-resources) · [Free and open source](#free-and-open-source) · [Paid scripts](#paid-scripts) · [Coming soon](#coming-soon) · [Français](README.fr.md)
 
 </div>
 
-DisDev is an independent studio that builds FiveM scripts the way a larger studio would: one design language, one set of rules, one ecosystem. Each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need to build them as free and open source projects.
+DisDev is an independent studio. We build FiveM scripts with one design language, one set of rules and one ecosystem, so each script works on its own and fits with the others. We start on ESX Legacy, then port to QBCore and Qbox, and we publish the tools we need as free and open source projects.
 
-## Our standards
+**[Join the Discord](https://discord.gg/DrSNm7w7tP)** · **[Try the free scripts](#free-and-open-source)**
+
+## Why DisDev
+
+Four commitments, each with something you can check.
 
 <table>
 <tr>
-<td width="25%" valign="top" align="center">🧩<br><b>Simple</b><br>One obvious action per screen, advanced options folded away.</td>
-<td width="25%" valign="top" align="center">⚡<br><b>Optimized</b><br>Built to idle at 0.00 ms on the client and stay low in use.</td>
-<td width="25%" valign="top" align="center">🔒<br><b>Secure</b><br>The server never trusts the client.</td>
-<td width="25%" valign="top" align="center">📦<br><b>Ready to use</b><br>Add the resource and it works. Settings live in an in-game panel.</td>
+<td width="25%" valign="top" align="center">🔒<br><b>Reviewed before release</b><br>Every script goes through a security review and a performance review before it ships. The server never trusts the client.<br><sub>Proof: review gates in our release process</sub></td>
+<td width="25%" valign="top" align="center">⚡<br><b>Light on your server</b><br>We target 0.00 ms on the client at idle and review every loop and thread.<br><sub>Proof: resmon target in every script spec</sub></td>
+<td width="25%" valign="top" align="center">🧩<br><b>Set up in game</b><br>Settings live in an in-game panel with a start-up assistant. Nothing to edit in files.<br><sub>Proof: how every new script is built</sub></td>
+<td width="25%" valign="top" align="center">📦<br><b>Open and supported</b><br>Free scripts are open source under MIT or CC0. Documentation comes in 14 languages. Support runs through tickets on Discord.<br><sub>Proof: public repositories below</sub></td>
 </tr>
 </table>
 
@@ -81,7 +89,7 @@ Proximity prompts for ox_target: walk up, press E, no more ALT.
 
 Our paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow, for ESX Legacy first, then QBCore and Qbox.
 
-**The store is not open yet and nothing is for sale today.** When it opens, the link will be here and on our [Discord](https://discord.gg/DrSNm7w7tP).
+**The store is not open yet and nothing is for sale today.** [Get notified on Discord](https://discord.gg/DrSNm7w7tP) when it opens.
 
 ## Coming soon
 
@@ -91,6 +99,10 @@ Our paid scripts will be sold on Tebex, protected by the official Cfx Asset Escr
 | **DisDev HUD**: a clean in-game HUD | Free | Coming soon |
 
 **In development**, without dates: DisDev Core (free), Jewelry Heist, Gangs, Convoy Heist, then a tablet with mail, a police tablet, banking and business tools. The live list is the roadmap channel on our [Discord](https://discord.gg/DrSNm7w7tP).
+
+## Open source contributions
+
+We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946). [See our pull requests](https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off).
 
 ## Support the studio
 
