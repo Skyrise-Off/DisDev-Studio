@@ -16,7 +16,16 @@ const md = (s) => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\[
 const svg = (body) => `<svg class="ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${body}</svg>`;
 const ICON = {
   sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  book: svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
   up: svg('<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>'),
+};
+
+// Brand logos from Simple Icons (CC0 1.0), inlined, one color. Logos stay trademarks of their owners.
+const brand = (d) => `<svg class="ico" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="${d}"/></svg>`;
+const BRAND = {
+  discord: brand('M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z'),
+  patreon: brand('M22.957 7.21c-.004-3.064-2.391-5.576-5.191-6.482-3.478-1.125-8.064-.962-11.384.604C2.357 3.231 1.093 7.391 1.046 11.54c-.039 3.411.302 12.396 5.369 12.46 3.765.047 4.326-4.804 6.068-7.141 1.24-1.662 2.836-2.132 4.801-2.618 3.376-.836 5.678-3.501 5.673-7.031Z'),
+  github: brand('M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'),
 };
 
 const T = {
@@ -28,13 +37,12 @@ const T = {
     sub: 'Light on your server, reviewed for security and finished to a premium standard. Our free scripts are open source today. Our paid scripts are coming to Tebex.',
     proof: '6 free open source projects · documentation in 14 languages · contributions to ESX Legacy',
     cta: ['Join the Discord', 'Try the free scripts'],
-    nav: ['Projects', 'Coming next', 'How we work'],
+    nav: ['Free', 'Paid', 'Coming soon', 'How we work'],
     free: ['Free and open source', 'Six projects you can install today.'],
     site: 'Site', standalone: 'Standalone',
     c: { v: 'Keys, locks, doors, seats, trunks, theft and fuel.', i: 'Every GTA V and GTA Online interior and map state in one resource.', m: "Hacking, drilling, safe cracking, fingerprint, keypad and voltage, with the game's own screens.", t: 'Proximity prompts for ox_target: walk up, press E, no more ALT.', d: 'GTA V game data and FiveM essentials for developers, in 14 languages.', im: 'Free item icons for ox_inventory and qb-inventory, 256 px, transparent.' },
-    soonH: ['Coming next', 'The store is not open yet and nothing is for sale today. Paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow, for ESX Legacy first, then QBCore and Qbox. The link will be here and on our [Discord](' + DISCORD + ') when it opens.'],
-    soon: [['DisDev Mechanic Works', 'Mechanic and vehicle customization suite.', 'Paid', 'Coming soon'], ['DisDev HUD', 'A clean in-game HUD.', 'Free', 'Coming soon']],
-    paidCta: 'Get notified on Discord',
+    paidH: ['Paid scripts', 'The store is not open yet and nothing is for sale today. Paid scripts will be sold on Tebex, protected by the official Cfx Asset Escrow. The link will be here and on our [Discord](' + DISCORD + ') when it opens.', 'DisDev Mechanic Works', 'Mechanic and vehicle customization suite.', ['Paid', 'Coming soon on Tebex', 'ESX Legacy first'], 'Get notified on Discord'],
+    soonH: ['Coming soon', 'Free projects that are on their way.', 'DisDev HUD', 'A clean in-game HUD.', ['Free', 'Coming soon']],
     howH: 'How we work',
     how: [['Reviewed before release', 'Every script goes through a security review and a performance review before it ships. The server never trusts the client.', 'Proof: review gates in our release process'], ['Light on your server', 'We target 0.00 ms on the client at idle and review every loop and thread.', 'Proof: resmon target in every script spec'], ['Ready to use', 'Settings live in an in-game panel with a start-up assistant. Free scripts are open source under MIT or CC0, with documentation in 14 languages and support through tickets on Discord.', 'Proof: public repositories above']],
     contrib: 'We send fixes back to ESX Legacy. One of our pull requests is merged: a fix for teleport coordinates that crashed the client (#1934). Twelve more are open and waiting for review (#1935 to #1946).',
@@ -51,13 +59,12 @@ const T = {
     sub: "Légers pour votre serveur, audités pour la sécurité et finis au niveau premium. Nos scripts gratuits sont open source dès aujourd'hui. Nos scripts payants arrivent sur Tebex.",
     proof: '6 projets gratuits et open source · documentation en 14 langues · contributions à ESX Legacy',
     cta: ['Rejoindre le Discord', 'Essayer les scripts gratuits'],
-    nav: ['Projets', 'Bientôt', 'Notre méthode'],
+    nav: ['Gratuit', 'Payant', 'Bientôt', 'Notre méthode'],
     free: ['Gratuits et open source', "Six projets à installer dès aujourd'hui."],
     site: 'Site', standalone: 'Autonome',
     c: { v: 'Clés, verrouillage, portières, sièges, coffres, vol et carburant.', i: 'Tous les intérieurs et états de la carte de GTA V et GTA Online dans une ressource.', m: 'Piratage, perçage, coffre-fort, empreinte, digicode et tension, avec les écrans du jeu.', t: "Invites de proximité pour ox_target : on s'approche, on appuie sur E, plus d'ALT.", d: 'Données de GTA V et bases de FiveM pour les développeurs, en 14 langues.', im: "Icônes d'objets gratuites pour ox_inventory et qb-inventory, 256 px, fond transparent." },
-    soonH: ['Bientôt', "La boutique n'est pas encore ouverte et rien n'est en vente aujourd'hui. Les scripts payants seront vendus sur Tebex, protégés par le Cfx Asset Escrow officiel, pour ESX Legacy d'abord, puis QBCore et Qbox. À l'ouverture, le lien sera ici et sur notre [Discord](" + DISCORD + ').'],
-    soon: [['DisDev Mechanic Works', 'Suite de mécanique et de personnalisation de véhicules.', 'Payant', 'Bientôt'], ['DisDev HUD', 'Un HUD en jeu propre.', 'Gratuit', 'Bientôt']],
-    paidCta: 'Être prévenu sur Discord',
+    paidH: ['Scripts payants', "La boutique n'est pas encore ouverte et rien n'est en vente aujourd'hui. Les scripts payants seront vendus sur Tebex, protégés par le Cfx Asset Escrow officiel. À l'ouverture, le lien sera ici et sur notre [Discord](" + DISCORD + ').', 'DisDev Mechanic Works', 'Suite de mécanique et de personnalisation de véhicules.', ['Payant', 'Bientôt sur Tebex', "ESX Legacy d'abord"], 'Être prévenu sur Discord'],
+    soonH: ['Bientôt', 'Des projets gratuits en route.', 'DisDev HUD', 'Un HUD en jeu propre.', ['Gratuit', 'Bientôt']],
     howH: 'Notre méthode',
     how: [['Audité avant la sortie', 'Chaque script passe une revue de sécurité et une revue de performance avant de sortir. Le serveur ne fait jamais confiance au client.', 'Preuve : étapes de revue de notre processus de sortie'], ['Léger pour votre serveur', 'Nous visons 0,00 ms côté client au repos et relisons chaque boucle et chaque thread.', 'Preuve : objectif resmon dans chaque spécification'], ["Prêt à l'emploi", "Les réglages sont dans un panneau en jeu, avec un assistant de démarrage. Les scripts gratuits sont open source sous licence MIT ou CC0, documentés en 14 langues, avec un support par tickets sur Discord.", 'Preuve : les dépôts publics ci-dessus']],
     contrib: 'Nous renvoyons nos correctifs à ESX Legacy. Une de nos pull requests est fusionnée : un correctif des coordonnées de téléportation qui faisait planter le client (#1934). Douze autres sont ouvertes et attendent une relecture (#1935 à #1946).',
@@ -68,7 +75,7 @@ const T = {
   },
 };
 
-const ids = ['free', 'soon', 'how'];
+const ids = ['free', 'paid', 'soon', 'how'];
 
 function build(t) {
   // Whole card opens the repository (stretched link on the name); the small "Site" chip sits above it.
@@ -92,7 +99,7 @@ function build(t) {
 <link rel="alternate" hreflang="fr" href="${URL_SITE}fr/">
 <script>try{if(localStorage.getItem("dd-theme")==="light")document.documentElement.classList.add("theme-light")}catch(e){}</script>
 <style>
-:root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);color-scheme:dark}
+:root{--bg:#27262b;--surface:#2f2e35;--surface2:#37363e;--edge:rgba(255,255,255,.09);--edge2:rgba(255,255,255,.24);--text:#e6e1e8;--strong:#fff;--muted:#b8b4c0;--link:#b69cff;--accent:#7c3aed;--accent-soft:rgba(124,58,237,.2);--halo:rgba(124,58,237,.3);--bar:rgba(39,38,43,.86);--bg-rgb:39,38,43;color-scheme:dark}
 .theme-light{--bg:#fff;--surface:#fff;--surface2:#f4f4f8;--edge:rgba(0,0,0,.1);--edge2:rgba(0,0,0,.26);--text:#27262b;--strong:#111;--muted:#5c5b66;--link:#5b21b6;--accent-soft:rgba(124,58,237,.1);--halo:rgba(124,58,237,.14);--bar:rgba(255,255,255,.88);color-scheme:light}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -109,11 +116,16 @@ a{color:var(--link)}
 .links a,.tools .lang{color:var(--muted);text-decoration:none;font-size:.94rem}
 .links a:hover,.tools .lang:hover{color:var(--strong)}
 .tools{display:flex;align-items:center;gap:8px}
+.tools::before{content:"";width:1px;height:16px;margin-right:12px;background:var(--edge2)}
 .tools button{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;color:var(--muted);background:transparent;border:0;border-radius:8px;cursor:pointer}
 .tools button:hover{background:var(--surface2);color:var(--strong)}
 .tools svg{width:18px;height:18px}
 /* header */
-.hero{background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%);padding:176px 0 24px}
+.hero{position:relative;isolation:isolate;padding:176px 0 88px;background:radial-gradient(ellipse 70% 60% at 50% 0%,var(--halo),transparent 72%)}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:url(${t.assets}hero-1x.webp);background-image:image-set(url(${t.assets}hero-1x.webp) 1x,url(${t.assets}hero-2x.webp) 2x);background-size:cover;background-position:75% top;background-repeat:no-repeat}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(var(--bg-rgb),.96) 0%,rgba(var(--bg-rgb),.92) 38%,rgba(var(--bg-rgb),.6) 58%,rgba(var(--bg-rgb),0) 82%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 45%,var(--bg) 100%)}
+.theme-light .hero::before{display:none}
+.theme-light .hero::after{display:none}
 .hero h1{margin:0 0 24px;max-width:14em;font-size:clamp(2.4rem,5vw,3.5rem);font-weight:650;line-height:1.1;letter-spacing:-.03em;color:var(--strong);text-wrap:balance}
 .hero p.lead{margin:0 0 40px;max-width:36em;color:var(--muted);font-size:1.18rem;line-height:1.6}
 .hero .proof{margin:40px 0 0;color:var(--muted);font-size:.92rem}
@@ -157,15 +169,17 @@ h2{margin:0 0 16px;font-size:clamp(1.75rem,3.2vw,2.25rem);font-weight:650;line-h
 /* footer */
 footer{margin-top:128px;border-top:1px solid var(--edge);padding:48px 0 56px;color:var(--muted);font-size:.9rem}
 footer nav{display:flex;flex-wrap:wrap;gap:12px 28px;margin:0 0 24px}
-footer nav a{color:var(--text);text-decoration:none}
+footer nav a{display:inline-flex;align-items:center;gap:8px;color:var(--text);text-decoration:none}
+footer nav a .ico{width:18px;height:18px;color:var(--muted)}
+footer nav a:hover .ico{color:var(--accent)}
 footer nav a:hover{color:var(--strong);text-decoration:underline}
 footer p{margin:0 0 12px;max-width:52em}
 .to-top{position:fixed;right:18px;bottom:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge2);background:var(--surface);color:var(--strong);cursor:pointer;display:none;align-items:center;justify-content:center;padding:0}
 .to-top.on{display:flex}
 .to-top svg{width:18px;height:18px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:2px}
-@media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr;gap:40px}.links a{display:none}}
-@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{padding:120px 0 8px}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}footer{margin-top:88px}}
+@media (max-width:1024px){.grid.three{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr;gap:40px}.links a{display:none}.tools::before{display:none}.hero::after{background:linear-gradient(90deg,rgba(var(--bg-rgb),.96) 0%,rgba(var(--bg-rgb),.9) 55%,rgba(var(--bg-rgb),.4) 85%,rgba(var(--bg-rgb),.2) 100%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 45%,var(--bg) 100%)}}
+@media (max-width:640px){body{font-size:16px}.wrap{padding:0 20px}.hero{padding:120px 0 72px}.hero::before{background-position:78% top;opacity:.7}.hero::after{background:linear-gradient(90deg,rgba(var(--bg-rgb),.9) 0%,rgba(var(--bg-rgb),.55) 100%),linear-gradient(180deg,rgba(var(--bg-rgb),0) 40%,var(--bg) 100%)}.hero p.lead{font-size:1.06rem}main section{padding-top:72px}.grid.three,.grid.two{grid-template-columns:1fr}.btn{width:100%;justify-content:center}footer{margin-top:88px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
@@ -180,12 +194,13 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offse
 </div></div>
 <main class="wrap">
 <section id="free"><h2>${t.free[0]}</h2><p class="sub">${esc(t.free[1])}</p><div class="grid three">${card('disdev-vehicles', 'vehicles', 'DisDev Vehicles', t.c.v, ['MIT', 'ESX', 'QBCore', 'Qbox'])}${card('disdev-ipl', 'ipl', 'DisDev IPL', t.c.i, ['MIT', t.standalone], PAGES + 'disdev-ipl/')}${card('disdev-gta5-minigames', 'minigames', 'DisDev GTA5 Minigames', t.c.m, ['MIT', t.standalone])}${card('disdev-ox-target', 'target', 'DisDev ox_target', t.c.t, ['MIT', 'ox_target'])}${card('disdev-gta-docs', 'docs', 'DisDev GTA Docs', t.c.d, ['CC0'], DOCS_SITE)}${card('disdev-item-images', 'item-images', 'DisDev Item Images', t.c.im, ['CC0'], PAGES + 'disdev-item-images/')}</div></section>
-<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${md(t.soonH[1])}</p><div class="grid two">${t.soon.map((s) => `<div class="item"><h3>${s[0]}</h3><p>${esc(s[1])}</p><div class="tags"><span class="tag ${s[2] === 'Free' || s[2] === 'Gratuit' ? '' : 'paid'}">${s[2]}</span><span class="tag status">${s[3]}</span></div></div>`).join('')}</div><p class="cta"><a class="btn" href="${DISCORD}">${t.paidCta}</a></p></section>
+<section id="paid"><h2>${t.paidH[0]}</h2><p class="sub">${md(t.paidH[1])}</p><div class="item"><h3>${t.paidH[2]}</h3><p>${esc(t.paidH[3])}</p><div class="tags">${t.paidH[4].map((x, k) => `<span class="tag ${k ? 'status' : 'paid'}">${x}</span>`).join('')}</div></div><p class="cta"><a class="btn" href="${DISCORD}">${t.paidH[5]}</a></p></section>
+<section id="soon"><h2>${t.soonH[0]}</h2><p class="sub">${esc(t.soonH[1])}</p><div class="item"><h3>${t.soonH[2]}</h3><p>${esc(t.soonH[3])}</p><div class="tags">${t.soonH[4].map((x, k) => `<span class="tag ${k ? 'status' : ''}">${x}</span>`).join('')}</div></div></section>
 <section id="how"><h2>${t.howH}</h2><div class="how">${t.how.map((s) => `<div><h3>${s[0]}</h3><p>${esc(s[1])}</p><p class="proofline">${esc(s[2])}</p></div>`).join('')}</div>
 <div class="contrib"><p>${esc(t.contrib)}</p><a class="btn line" href="https://github.com/esx-framework/esx_core/pulls?q=author%3ASkyrise-Off">${t.contribCta}</a></div></section>
 </main>
 <footer><div class="wrap">
-<nav aria-label="Links"><a href="${DISCORD}">Discord</a><a href="${PATREON}">Patreon</a><a href="${GH}DisDev-Studio">GitHub</a><a href="${DOCS_SITE}">GTA Docs</a></nav>
+<nav aria-label="Links"><a href="${DISCORD}" aria-label="Discord">${BRAND.discord}Discord</a><a href="${PATREON}" aria-label="Patreon">${BRAND.patreon}Patreon</a><a href="${GH}DisDev-Studio" aria-label="GitHub">${BRAND.github}GitHub</a><a href="${DOCS_SITE}" aria-label="GTA Docs">${ICON.book}GTA Docs</a></nav>
 <p>${md(t.support)}</p>
 <p>${esc(t.foot)}</p>
 </div></footer>
